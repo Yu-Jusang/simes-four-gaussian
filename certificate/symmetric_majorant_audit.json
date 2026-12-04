@@ -1,0 +1,13 @@
+{
+  "scope": "Explicit symmetric-majorant local theorem audit; not full m4 solution",
+  "exact_bin_majorant_checks": 625,
+  "coefficient_table_matches_all_500_entries": true,
+  "independent_mean": "12811/1024000",
+  "pair_variance": "222923963/3145728000000",
+  "third_variance": "16784879/1048576000000",
+  "mpmath_70_digit_quadratic_coefficient": "-0.001047111580914229796420202288436257043139592253891009425964937312166522",
+  "four_variable_cube_radius": "9/20",
+  "outer_annulus_deficit": "3257/800000000",
+  "all_assertions_passed": true,
+  "elapsed": 0.09485483169555664
+}

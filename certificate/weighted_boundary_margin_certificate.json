@@ -1,0 +1,12 @@
+{
+  "scope": "Weighted211 with 4999/5000<=max absolute representative correlation<=99999/100000",
+  "deficit_lower": "1/100000000",
+  "low_center_deficit_lower": "1/62500000",
+  "middle_center_deficit_lower": "999/100000000",
+  "full_copy_deficit_lower": "1/100000",
+  "dependencies": [
+    "Existing pair and triple contraction theorems",
+    "Existing two-representative deficit and full-duplication theorem"
+  ],
+  "all_scalar_assertions_passed": true
+}

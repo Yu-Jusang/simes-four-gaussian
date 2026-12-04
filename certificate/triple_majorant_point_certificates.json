@@ -1,0 +1,324 @@
+{
+  "scope": "Five isolated majorant bounds, NOT a global cover",
+  "records": [
+    {
+      "name": "equicorr_0.6",
+      "edges": [
+        "3/5",
+        "3/5",
+        "3/5",
+        "3/5",
+        "3/5",
+        "3/5"
+      ],
+      "result": {
+        "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+        "majorant_sha256": "171891d298be0489a09b6bf6da8147bf89c01bc77e2205316414a2e0574893c9",
+        "independent_majorant_expectation": "12811/256000",
+        "majorant_expectation_enclosure": [
+          0.04220035792519189,
+          0.048290222050396944
+        ],
+        "segments": 8,
+        "exact_rational_PSD_check": true,
+        "elapsed": 2.28684401512146,
+        "certified": true,
+        "segment_data": [
+          {
+            "left": 0.0,
+            "right": 0.125,
+            "lo": -0.00022831479352336816,
+            "hi": 8.771937337840857e-05,
+            "jet": true
+          },
+          {
+            "left": 0.125,
+            "right": 0.25,
+            "lo": -0.0003928145192172105,
+            "hi": -2.885221141085502e-05,
+            "jet": true
+          },
+          {
+            "left": 0.25,
+            "right": 0.375,
+            "lo": -0.0005790451358250197,
+            "hi": -0.0001358684094346485,
+            "jet": true
+          },
+          {
+            "left": 0.375,
+            "right": 0.5,
+            "lo": -0.0007854059190817343,
+            "hi": -0.00024187619429893024,
+            "jet": true
+          },
+          {
+            "left": 0.5,
+            "right": 0.625,
+            "lo": -0.001015579787777838,
+            "hi": -0.00034110358980237826,
+            "jet": true
+          },
+          {
+            "left": 0.625,
+            "right": 0.75,
+            "lo": -0.0012769424486809473,
+            "hi": -0.00041363105348277563,
+            "jet": true
+          },
+          {
+            "left": 0.75,
+            "right": 0.875,
+            "lo": -0.0015845363401385648,
+            "hi": -0.0004175084691191089,
+            "jet": true
+          },
+          {
+            "left": 0.875,
+            "right": 1.0,
+            "lo": -0.0019799718805632214,
+            "hi": -0.0002616261454329814,
+            "jet": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "equicorr_minus0.3",
+      "edges": [
+        "-3/10",
+        "-3/10",
+        "-3/10",
+        "-3/10",
+        "-3/10",
+        "-3/10"
+      ],
+      "result": {
+        "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+        "majorant_sha256": "308b8b791d0562eaae42b5b3a1231e1f92507094bc2ab875af0401e861c918e5",
+        "independent_majorant_expectation": "2563/51200",
+        "majorant_expectation_enclosure": [
+          0.04764826546839832,
+          0.049755213979184
+        ],
+        "segments": 5,
+        "exact_rational_PSD_check": true,
+        "elapsed": 0.7715063095092773,
+        "certified": true,
+        "segment_data": [
+          {
+            "left": 0.0,
+            "right": 0.25,
+            "lo": -0.0002988914785277571,
+            "hi": 0.0001602999629803346,
+            "jet": true
+          },
+          {
+            "left": 0.25,
+            "right": 0.5,
+            "lo": -0.00052693558372865,
+            "hi": 7.985554626688337e-05,
+            "jet": true
+          },
+          {
+            "left": 0.5,
+            "right": 0.75,
+            "lo": -0.0008551894413499583,
+            "hi": 3.2264811399011736e-05,
+            "jet": true
+          },
+          {
+            "left": 0.75,
+            "right": 0.875,
+            "lo": -0.00032691551604871835,
+            "hi": -0.0002580451978189411,
+            "jet": true
+          },
+          {
+            "left": 0.875,
+            "right": 1.0,
+            "lo": -0.000402396261946571,
+            "hi": -0.00031775489364331517,
+            "jet": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "one_edge_0.9",
+      "edges": [
+        "9/10",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "result": {
+        "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+        "majorant_sha256": "b89cffadef25d8d9e95ad551918669fe7c722ca55ab1ac196bb387ce4586c512",
+        "independent_majorant_expectation": "25637/512000",
+        "majorant_expectation_enclosure": [
+          0.040626286767377666,
+          0.04966767002522033
+        ],
+        "segments": 3,
+        "exact_rational_PSD_check": true,
+        "elapsed": 0.3833894729614258,
+        "certified": true,
+        "segment_data": [
+          {
+            "left": 0.0,
+            "right": 0.5,
+            "lo": -0.0023684700072105374,
+            "hi": 0.0005961241274816807,
+            "jet": true
+          },
+          {
+            "left": 0.5,
+            "right": 0.75,
+            "lo": -0.0020518327683902767,
+            "hi": -0.0005076089087963344,
+            "jet": true
+          },
+          {
+            "left": 0.75,
+            "right": 1.0,
+            "lo": -0.0050256760820215,
+            "hi": -0.000493110818465031,
+            "jet": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed",
+      "edges": [
+        "3/5",
+        "1/5",
+        "1/10",
+        "-1/10",
+        "1/5",
+        "3/10"
+      ],
+      "result": {
+        "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+        "majorant_sha256": "9d44a928b53f27fec195e0703aa28a426664369d6433d01e3e3d4842aeadd397",
+        "independent_majorant_expectation": "25631/512000",
+        "majorant_expectation_enclosure": [
+          0.04710407231704596,
+          0.049764702537216786
+        ],
+        "segments": 5,
+        "exact_rational_PSD_check": true,
+        "elapsed": 0.7763674259185791,
+        "certified": true,
+        "segment_data": [
+          {
+            "left": 0.0,
+            "right": 0.25,
+            "lo": -0.0004594997721848947,
+            "hi": 0.00031139890201638704,
+            "jet": true
+          },
+          {
+            "left": 0.25,
+            "right": 0.5,
+            "lo": -0.0006611111408473999,
+            "hi": 0.0001721823267966817,
+            "jet": true
+          },
+          {
+            "left": 0.5,
+            "right": 0.75,
+            "lo": -0.000942380451191095,
+            "hi": -1.7596937334686575e-05,
+            "jet": true
+          },
+          {
+            "left": 0.75,
+            "right": 0.875,
+            "lo": -0.0003919318524975844,
+            "hi": -0.0003327685241563028,
+            "jet": true
+          },
+          {
+            "left": 0.875,
+            "right": 1.0,
+            "lo": -0.0005015513412330352,
+            "hi": -0.0004290601051053171,
+            "jet": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "strong_positive",
+      "edges": [
+        "7/10",
+        "1/2",
+        "2/5",
+        "3/10",
+        "1/5",
+        "3/5"
+      ],
+      "result": {
+        "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+        "majorant_sha256": "fb8b1ff8e69418b3941ce9fbdf55174479fa76cfd0c4b3b953d779e707ebe65b",
+        "independent_majorant_expectation": "25699/512000",
+        "majorant_expectation_enclosure": [
+          0.042997690147369844,
+          0.049124900165209
+        ],
+        "segments": 6,
+        "exact_rational_PSD_check": true,
+        "elapsed": 0.8371524810791016,
+        "certified": true,
+        "segment_data": [
+          {
+            "left": 0.0,
+            "right": 0.25,
+            "lo": -0.001235405893774999,
+            "hi": 0.000869600106507715,
+            "jet": true
+          },
+          {
+            "left": 0.25,
+            "right": 0.5,
+            "lo": -0.00199711408395167,
+            "hi": 0.0007731951034406318,
+            "jet": true
+          },
+          {
+            "left": 0.5,
+            "right": 0.625,
+            "lo": -0.0006121627453641172,
+            "hi": -0.00043339744812443797,
+            "jet": true
+          },
+          {
+            "left": 0.625,
+            "right": 0.75,
+            "lo": -0.000817477448164667,
+            "hi": -0.0005930333927976412,
+            "jet": true
+          },
+          {
+            "left": 0.75,
+            "right": 0.875,
+            "lo": -0.0010800749911415613,
+            "hi": -0.0007682251717389193,
+            "jet": true
+          },
+          {
+            "left": 0.875,
+            "right": 1.0,
+            "lo": -0.0014534340652330644,
+            "hi": -0.0009165984070784199,
+            "jet": true
+          }
+        ]
+      }
+    }
+  ]
+}

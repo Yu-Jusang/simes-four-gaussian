@@ -1,0 +1,22 @@
+{
+  "status": "Certified elementary-function grid tables, not a covariance cover",
+  "step_denominator": 4096,
+  "exp_max": 80,
+  "normal_cdf_max": 12,
+  "taylor_order": 8,
+  "fixed_point_bits": 160,
+  "byteorder": "little",
+  "array_type": "IEEE754 binary64",
+  "exp_count": 327681,
+  "normal_cdf_count": 49153,
+  "cdf_interpolation_error": "h^2/32",
+  "exp_interpolation_error": "h^2*exp(left)/8",
+  "upper_tail_bound_beyond_cutoffs": "2^-100",
+  "generation_elapsed_seconds": 8.77859091758728,
+  "sha256": {
+    "exp_lower": "0f4ba3fda0704835f0a2ffedacc0b4fe0668fc1d98d6037c20aa345606cbc888",
+    "exp_upper": "cf25036a57e12c4b695be7f40acad36c4f80ad95f64f8a81863770aa33ce5e4c",
+    "phi_lower": "a9672261ae06ae474ec121f9a40d55418f63522a430ba1c4b53b1a612258598f",
+    "phi_upper": "362cca210fa469173c162b36007da7698c1bfe355971b78448763d623caeac0b"
+  }
+}

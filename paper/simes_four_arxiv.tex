@@ -1,0 +1,1371 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{cleveref}
+\setlist{nosep}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\renewcommand{\headeright}{Computer-assisted proof}
+\renewcommand{\undertitle}{A Preprint}
+\renewcommand{\shorttitle}{Four two-sided Gaussian Simes tests at level $0.05$}
+
+\title{Four Two-Sided Gaussian Simes Tests at Level $0.05$:\\
+A Computer-Assisted Proof}
+\author{Research manuscript prepared with Codex}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the Simes inequality at level $1/20$ for four centered
+Gaussian test statistics with two-sided marginal $p$-values, uniformly
+over all positive semidefinite correlation matrices, singular ones
+included. The correlation space is split by the largest absolute
+correlation into three closed regions. Weak and moderate dependence is
+handled by three-dimensional marginal majorants of the four-variable
+rejection indicator, and strong dependence by a quantitative contraction
+of a strongest pair onto a weighted three-representative problem. Every
+finite covariance partition is checked with rational identities and
+outward interval enclosures, and every numerical leaf is re-evaluated by
+an independent replay. The numerical part assumes the stated IEEE754
+floating-point properties; it is not a formal proof-assistant
+verification.
+\end{abstract}
+\keywords{Simes inequality \and multiple testing \and Gaussian dependence
+\and two-sided tests \and computer-assisted proof \and interval arithmetic}
+
+\section{Introduction}\label{sec:intro}
+The Simes procedure \cite{simes} rejects the global null hypothesis when
+some ordered $p$-value satisfies $P_{(k)}\le k\alpha/m$. Under
+independence its size equals $\alpha$ exactly, and under positive
+regression dependence it remains at most $\alpha$
+\cite{benjaminiyekutieli,sarkar2008}. Two-sided Gaussian $p$-values,
+need not be positively regression dependent once negative
+correlations or unequal signs occur, and whether the Simes inequality
+holds for every Gaussian correlation matrix has not been settled in general.
+Zhang \cite{zhang} settled three tests at level $0.05$ and sufficiently
+small levels in fixed dimension, without a numerical cutoff that reaches
+four tests at $0.05$. Our argument adapts the strategy of Zhang's
+three-test proof, namely contraction of nearly equal $p$-values onto
+weighted representatives, analytic neighbourhoods of independence and of
+a perfect pair, and interval-certified covariance cells, to four tests.
+
+This paper closes the next case. Theorem~\ref{thm:main-clean} proves that
+four two-sided Gaussian tests never exceed level $0.05$, whatever their
+correlation matrix. The scope is deliberately narrow: one dimension, one
+level, and the global null. Our contributions are:
+\begin{itemize}
+ \item a reduction of the four-variable problem to certified
+ three-dimensional bounds through finite bin majorants
+ (\cref{sec:low,sec:middle});
+ \item a sharp weighted $(2,1,1)$ three-representative bound with an
+ explicit deficit near a perfect pair (\cref{sec:weighted});
+ \item a quantitative strongest-pair contraction that joins the
+ strong-correlation region to the weighted bound (\cref{sec:contraction});
+ \item an exhaustive interval certificate whose every numerical leaf is
+ re-evaluated from scratch (\cref{sec:verification}).
+\end{itemize}
+
+\section{Statement and structure of the argument}\label{sec:statement}
+We first fix notation and the exact statement, then explain how the correlation space is divided among the three arguments that follow.
+
+Let $\mathcal C_d$ be the compact set of real positive semidefinite
+$d\times d$ matrices with unit diagonal. For $\Sigma\in\mathcal C_4$, put
+\[
+ Z\sim N_4(0,\Sigma),\qquad P_i=2\overline\Phi(|Z_i|),\qquad
+ F(\Sigma)=\Pr\{P_{(k)}\le k/80\text{ for some }1\le k\le4\},
+\]
+where $\overline\Phi=1-\Phi$ and $P_{(1)}\le\cdots\le P_{(4)}$.
+All four means are zero. Write
+\[
+ r(\Sigma)=\max_{i<j}|\rho_{ij}|,\quad
+ q(\Sigma)=\sum_{i<j}\rho_{ij}^2,\quad
+ R_* =\frac{496751}{500000}=1-2(57/1000)^2.
+\]
+\begin{theorem}\label{thm:main-clean}
+Under the arithmetic assumptions in Section~\ref{sec:verification},
+$F(\Sigma)\le1/20$ for every $\Sigma\in\mathcal C_4$.
+\end{theorem}
+\begin{proof}
+Propositions~\ref{prop:low-clean} and~\ref{prop:middle-clean} cover
+$r\le R_*$. Theorem~\ref{thm:strongpair-993502} covers $r\ge R_*$.
+These closed intervals exhaust $[0,1]$.
+\end{proof}
+The scope is exactly four tests at this one level. It does not include
+other significance levels, arbitrary dimension, or false discovery rate
+under configurations containing nonzero means.
+
+Under independence Simes' identity gives $F(I_4)=1/20$ \cite{simes}.
+Zhang's preprint \cite{zhang} establishes a level-$0.05$ result in
+dimension three and discusses sufficiently small levels in fixed
+dimension. Its discussion after Corollary~3.2 does not imply the
+four-test statement considered here. We make no priority claim.
+
+The argument uses three closed regions:
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Maximum absolute correlation & Main bound\\\midrule
+$0\le r\le9/10$ & Symmetric triple majorant and a weak-correlation bound\\
+$9/10\le r\le R_*$ & Two triple majorants adapted to a strongest pair\\
+$R_*\le r\le1$ & Contraction to three representatives with weights $(2,1,1)$\\
+\bottomrule\end{tabular}
+\end{center}
+The reduction is useful because a trivariate bin probability has
+correlation derivatives involving only univariate conditional normals.
+The resulting three-dimensional partitions can be checked exhaustively.
+No sampling estimate is used as a probability upper bound.
+
+\subsection{Bins, copies, and boundary points}
+Set $c_k=\Phi^{-1}(1-k/160)$, $1\le k\le4$, and let $b_i\in\{0,1,2,3,4\}$
+be the bin of $P_i$ with successive endpoints $1/80,2/80,3/80,4/80$.
+The bin probabilities for one coordinate are
+$p=(1,1,1,1,76)/80$. Define
+\[
+ h(b_1,b_2,b_3,b_4)=
+ \mathbf1\{\#\{i:b_i<k\}\ge k\text{ for some }1\le k\le4\}.
+\]
+Endpoint conventions have no effect on any expectation.
+For a Gaussian triple with correlation matrix $\Gamma$, let
+$F_{211}(\Gamma)$ denote $F$ for the physical vector $(X,X,Y,W)$.
+The four thresholds remain $k/80$; this is not the unweighted
+three-test Simes statistic.
+
+Coordinate sign changes do not change two-sided $p$-values. Permutations
+relabel them. These symmetries will reduce covariance domains, with all
+inequivalent placements retained when a bin function is asymmetric.
+Furthermore, each probability used below is continuous in its correlation
+matrix, including at singular matrices. Indeed, Gaussian laws converge
+under covariance convergence, and the indicator's discontinuities lie
+on finitely many hyperplanes $Z_i=\pm c_k$. Each has probability zero
+because each marginal is a nondegenerate standard normal. This also
+justifies compactness arguments and limits from positive definite matrices.
+
+\section{Maximum absolute correlation at most $0.9$}\label{sec:low}
+The first region contains independence, where the Simes bound is attained with equality. A pointwise majorant by three-variable functions therefore cannot be sharp on its own; it must be combined with the weak-correlation expansion of Appendix~\ref{sec:hermite}.
+
+Define a symmetric function $g$ of three bins as follows. Sort its bin
+arguments as $0\le a\le b\le c\le4$, write $abc$ for the resulting
+three-digit string, and define $g$ by the following table. Unlisted
+strings have value zero.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+$g(a,b,c)$ & Sorted bin strings\\
+\midrule
+$1/8$ & $123$\\
+$1/6$ & $002,003,004$\\
+$1/4$ & $001,011,111,133,333$\\
+$1/3$ & $012,013,014,022,023,024,033,034,044$\\
+$1/2$ & $000,112,113,114,233$\\
+$1$ & $122,222$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exact enumeration verifies $h(b)\le\sum_{|T|=3}g(b_T)$ on all $625$
+four-variable bin vectors. Its independent expectation for one triple is
+\[
+ \mu=\mathbb E_Ig=\frac{12811}{1024000},\qquad
+ 4\mu-\frac1{20}=\frac{11}{256000}.
+\]
+This positive excess is essential: the majorant alone is not sharp at
+independence. The weak-correlation estimate in Appendix~\ref{sec:hermite} handles that neighborhood.
+
+
+\begin{lemma}\label{lem:sym-clean}
+For every $\Gamma\in\mathcal C_3$ with $\max|\gamma_{ij}|\le9/10$,
+\[
+ \mathbb E_\Gamma g\le\mu-\frac3{10000}\sum_{i<j}\gamma_{ij}^2.
+\]
+\end{lemma}
+\begin{proof}
+For $\max|\gamma_{ij}|\le9/20$, Appendix~\ref{sec:hermite} gives a
+degree-$40$ Hermite certificate. For the remaining domain, sign changes
+and permutations reduce the correlations to $(a,b,\pm c)$ with
+$0\le c\le b\le a$. Two roots
+$[9/20,9/10]\times[0,9/10]^2$, intersected with these chambers, suffice.
+The checked partition has $2,537$ binary splits, $83$ exact infeasibility
+exclusions, and $2,456$ interval leaves. Every interval leaf bounds
+$\mathbb E_\Gamma g+(3/10000)(a^2+b^2+c^2)$ by $\mu$ on its whole
+feasible cell. The frontier is empty and all $2,456$ numerical leaves
+were re-evaluated by the checker in Section~\ref{sec:verification}.
+\end{proof}
+
+\begin{proposition}\label{prop:low-clean}
+If $r(\Sigma)\le9/10$, then $F(\Sigma)\le1/20$.
+\end{proposition}
+\begin{proof}
+For $r\le7/25$, Appendix~\ref{sec:hermite} proves
+$F\le1/20-q/1000$. Otherwise $q>(7/25)^2$. Apply
+Lemma~\ref{lem:sym-clean} to the four principal triples; every edge occurs
+in exactly two of them. The pointwise bin majorant gives
+\[
+ F\le4\mu-\frac6{10000}q
+ <\frac1{20}-\frac{3257}{800000000}<\frac1{20}.
+\]
+\end{proof}
+\section{The middle region}\label{sec:middle}
+For $9/10\le r\le R_*$ the symmetric majorant is too loose, because one pair is now strongly correlated. We therefore use two different triple arrays that distinguish this strongest pair from the remaining coordinates.
+
+Let $b_i\in\{0,1,2,3,4\}$ denote the bin containing $P_i$, with
+boundaries $1/80,2/80,3/80,4/80$. Write $h(b_1,b_2,b_3,b_4)$ for
+the Simes rejection indicator. Suppose rational arrays $A$ and $B$
+satisfy, on all $5^4$ bin configurations,
+\[
+ h(b_1,b_2,b_3,b_4)\le
+ A(b_1,b_2,b_3)+A(b_1,b_2,b_4)
+ +B(b_1,b_3,b_4)+B(b_2,b_3,b_4).
+\]
+Assume $A(i,j,k)=A(j,i,k)$ and $B(i,j,k)=B(i,k,j)$.
+These are finite rational assertions, independent of any Gaussian
+probability computation.
+
+\begin{proposition}[Separated marginal bounds]\label{prop:separated-clean}
+Fix $0\le L<H<1$. Suppose $\mathbb E A\le u_A$ for every centered
+standard Gaussian triple with first-pair correlation in $[L,H]$
+and with every other absolute correlation bounded by that first-pair
+correlation. Suppose $\mathbb E B\le u_B$ for every centered standard
+Gaussian triple with maximum absolute correlation at most $H$.
+Then every four-variable correlation matrix with
+$L\le\max_{i<j}|\rho_{ij}|\le H$ satisfies
+\[
+ F(\Sigma)\le2u_A+2u_B.
+\]
+In particular $u_A+u_B\le1/40$ implies the desired Simes inequality.
+\end{proposition}
+\begin{proof}
+Permute coordinates so that $(1,2)$ is a strongest pair, and change a
+coordinate sign so that its correlation is nonnegative. Neither operation
+changes the distribution of the two-sided p-values up to relabeling.
+Each of $(Z_1,Z_2,Z_3)$ and $(Z_1,Z_2,Z_4)$ satisfies the hypothesis
+for $A$. Each of $(Z_1,Z_3,Z_4)$ and $(Z_2,Z_3,Z_4)$ satisfies the
+hypothesis for $B$. Take expectations in the finite bin inequality.
+No independence between these four triples is assumed or needed.
+\end{proof}
+
+For exhaustive verification, write the three correlations as $(a,b,\pm c)$
+with $0\le c\le b\le a$. For $A$, its symmetry in the strongest pair
+permits ordering the other two absolute correlations without changing
+its expectation. For $B$, all three positions of its distinguished
+coordinate must be checked. Coordinate sign changes have no effect on
+any bin function. Thus two canonical chambers for $A$ and six for $B$
+exhaust the required marginal domains, including singular matrices.
+
+
+We use $L=9/10$, $H=R_*$, and targets
+$u_A=267/20000$, $u_B=233/20000$, whose sum is $1/40$.
+The $250$ dyadic coefficients of $A$ and $B$ are specified in the
+companion file \nolinkurl{separated_middle_v2_config.json}.
+The checker verifies every one of the $625$ bin inequalities and both
+array symmetries by rational arithmetic. The coefficients specify the
+functions completely; their construction is not an assumption.
+
+\begin{proposition}\label{prop:middle-clean}
+If $9/10\le r(\Sigma)\le R_*$, then $F(\Sigma)\le1/20$.
+\end{proposition}
+\begin{proof}
+The eight canonical chambers have a complete checked partition. All
+25,634 numerical leaves passed outward re-evaluation, including
+1,557 leaves using the pairwise marginal bound below. Each accepted leaf
+establishes the corresponding $u_A$ or $u_B$ bound throughout its
+feasible cell; infeasible leaves are discarded exactly. There are no
+pending cells. Proposition~\ref{prop:separated-clean} gives the result.
+\end{proof}
+\subsection{Bounds from pairwise marginal distributions}
+Some covariance cells can be bounded without evaluating a trivariate
+normal probability. Let $g$ be either of the fixed triple-bin arrays,
+with the appropriate coordinate placement. Choose three rational arrays
+$u_{12},u_{13},u_{23}$, each of size $5\times5$, satisfying
+\begin{equation}\label{eq:pair-array-majorant}
+ g(b_1,b_2,b_3)\le
+ u_{12}(b_1,b_2)+u_{13}(b_1,b_3)+u_{23}(b_2,b_3)
+ \quad(b_1,b_2,b_3\in\{0,\ldots,4\}).
+\end{equation}
+The entries of these arrays need not be nonnegative. Taking expectations
+gives
+\[
+ \mathbb E_\Gamma g\le
+ G(\rho_{12},\rho_{13},\rho_{23})
+ :=\sum_{i<j}\mathbb E_{\rho_{ij}}u_{ij}(b_i,b_j).
+\]
+Each summand depends on a bivariate marginal only. In particular, this
+inequality does not assume that the three pairs are independent.
+
+For completeness, the bivariate expectation has an explicit
+one-dimensional covariance integral. Put
+$p=(1,1,1,1,76)/80$ and, for a pair array $u$, define
+\[
+ \Delta_{ab}u=u(a,b)-u(a+1,b)-u(a,b+1)+u(a+1,b+1),
+ \qquad 0\le a,b\le3.
+\]
+If $c_k=\Phi^{-1}(1-k/160)$ and $\phi_r$ is the standard bivariate
+normal density with correlation $r$, then
+\begin{align*}
+ \mathbb E_r u
+ &=\sum_{a,b=0}^4p_ap_bu(a,b)+\int_0^r D_u(t)\,dt,\\
+ D_u(t)
+ &=2\sum_{a,b=0}^3\Delta_{ab}u\,
+ \{\phi_t(c_{a+1},c_{b+1})-
+       \phi_t(c_{a+1},-c_{b+1})\}.
+\end{align*}
+To obtain this identity, expand the bin function in nested indicators
+$\mathbf1\{|Z_i|\ge c_k\}$ and differentiate each bivariate probability
+with respect to correlation. The four signed threshold corners combine
+into the two density terms displayed above. All correlations in the
+middle region are bounded away from $\pm1$, so these functions are smooth.
+
+The outward integration and cell-variation bounds of Section~\ref{sec:verification}
+apply to $G$. Its conditional three-coordinate stencil is identically
+zero, which is also checked exactly. A cell is accepted by this method
+only when the bound for $G$ throughout the cell is no greater than the
+specified target for $g$.
+
+A linear program with approximate pairwise marginal probabilities is
+used to propose the arrays $u_{ij}$. It has no role in verifying the
+probability bound: the checker first verifies all $125$ rational
+inequalities in \eqref{eq:pair-array-majorant}, then recomputes the
+outward integral and cell bound from the submitted rational arrays.
+Thus neither the optimizer's numerical accuracy nor its floating
+bivariate probability calculations are assumptions of the certificate.
+
+\section{Weighted three-representative bounds}\label{sec:weighted}
+When one correlation approaches one, two $p$-values nearly coincide and the four-test problem degenerates to three representatives with multiplicities $(2,1,1)$. This section proves the weighted bound that the contraction of \cref{sec:contraction} requires, first for two representatives, then near a perfect pair, and finally globally.
+
+\subsection{Two representatives and full duplication}
+\begin{proposition}\label{prop:two-reps}
+Let $(X,Y)$ be a standard bivariate Gaussian pair with arbitrary
+correlation, and repeat its two-sided $p$-values $u$ and $v$ times,
+respectively, where $u,v\ge1$ and $m=u+v$. The Simes rejection
+probability at level $\alpha\in(0,1)$ is at most $\alpha$.
+It is strictly smaller when $0<|\operatorname{Corr}(X,Y)|<1$.
+\end{proposition}
+\begin{proof}
+Put $a=u\alpha/m$, $b=v\alpha/m$, so $a+b=\alpha$.
+Writing $P=2\overline\Phi(|X|)$, $Q=2\overline\Phi(|Y|)$, rejection
+occurs exactly on
+\[
+ \{P\le a\}\cup\{Q\le b\}\cup\{P\le\alpha,Q\le\alpha\}.
+\]
+For example, when $P<Q$, a crossing within the first group occurs
+if and only if $P\le a$, and a later crossing occurs if and only if
+$Q\le\alpha$; the case $Q<P$ is symmetric. This also proves the
+displayed union when one of its first two events occurs in the later
+group. Let $J_r(x,y)=\PP(P\le x,Q\le y)$, with
+$r=|\operatorname{Corr}(X,Y)|$. Inclusion--exclusion gives
+\[
+ F=\alpha-D_r,\qquad
+ D_r=J_r(a,\alpha)+J_r(b,\alpha)-J_r(\alpha,\alpha).
+\]
+For $0<r<1$, the function
+$f(p)=\PP(Q\le\alpha\mid P=p)$ decreases strictly on $(0,1)$.
+Indeed, conditional on $|X|=x$, the distribution of $|Y|$ equals
+that of $|rx+\sqrt{1-r^2}N|$, where $N$ is standard normal.
+The derivative of its upper-tail probability at $C=c(\alpha)$ is
+\[
+ \frac{r}{\sqrt{1-r^2}}
+ \left\{\phi\left(\frac{C-rx}{\sqrt{1-r^2}}\right)
+       -\phi\left(\frac{C+rx}{\sqrt{1-r^2}}\right)\right\}>0.
+\]
+Since $c(p)$ decreases, $f$ decreases. Exchangeability and $a+b=\alpha$
+now imply
+\[
+ D_r=\int_0^a\{f(p)-f(p+b)\}\,dp>0.
+\]
+At $r=0$, $J_r(x,y)=xy$ and $D_r=0$. At $r=1$, $P=Q$ almost surely,
+so $J_r(x,y)=\min(x,y)$ and again $D_r=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:fullcopy}
+Suppose coordinate signs can be chosen so that
+\[
+ \delta=\max_{i<j}(1-\rho_{ij})\le\frac1{2048}.
+\]
+Then, at the level $\alpha=1/20$ considered here,
+\begin{equation}\label{eq:fullcopy}
+                  F(\Sigma)\le\frac1{20}-\frac{\sqrt\delta}{80}.
+\end{equation}
+This includes singular correlation matrices.
+\end{theorem}
+\begin{proof}
+Sign changes do not affect the rejection event. Work with the aligned
+coordinates and set $C=c_4$ and $B=c_3$. Exact scalar bounds used below
+are checked in the scalar certificates listed in the companion manifest; in particular,
+\[
+ \frac{19}{10}<C<\frac{49}{25},\qquad
+ \frac{52}{25}<B<\frac{21}{10},\qquad \phi(2)>\frac{53}{1000}.
+\]
+If $\delta=0$, all four $p$-values are identical and $F=\alpha$.
+Assume $\delta>0$. Choose a pair attaining correlation $r=1-\delta$,
+and let $J_r=\PP(|X|\ge C,|Y|\ge C)$ for this pair. A rejection is
+either a full crossing, with all four $p$-values at most $\alpha$, or
+a partial rejection. Therefore
+\begin{equation}\label{eq:lossgain}
+ F\le J_r+\PP(\text{partial rejection}).
+\end{equation}
+
+First bound the loss $\alpha-J_r$. Let
+$\sigma=\sqrt{\delta(2-\delta)}$. Conditioning on $X$ gives
+\[
+ \alpha-J_r=2\int_C^\infty\phi(x)
+                   \PP(-C<rx+\sigma N<C)\,dx.
+\]
+Restrict the integral to $C\le x\le C+\sqrt\delta/2$.
+On this interval $x<2$,
+$(C-rx)/\sigma\ge-1/2$, and $(-C-rx)/\sigma<-3$.
+Moreover $\Phi(-1/2)-\Phi(-3)>3/10$. It follows that
+\begin{equation}\label{eq:loss}
+             \alpha-J_r>\frac{159}{10000}\sqrt\delta.
+\end{equation}
+
+A partial rejection must cross at some rank $k\le3$ and must have at
+least one $p$-value exceeding $\alpha$. Thus there is an ordered pair
+$(i,j)$ with $|Z_i|\ge B$ and $|Z_j|<C$.
+Write $h=1-\rho_{ij}\in[0,\delta]$. At $h=0$ this mismatch has
+probability zero. For $h>0$, conditioning on $|Z_i|=x\ge B$ and
+discarding the lower conditional endpoint gives
+\[
+ \PP(|Z_j|<C\mid |Z_i|=x)
+ \le\overline\Phi\left(\frac{(1-h)B-C}{\sqrt{h(2-h)}}\right)
+ \le\overline\Phi\left(\frac{7/60}{\sqrt{2\delta}}\right).
+\]
+The last step follows from
+$B-C-hB\ge52/25-49/25-(1/2048)(21/10)>7/60$ and
+$h(2-h)\le2\delta$. There are twelve ordered pairs, and
+$\PP(|Z_i|\ge B)=3/80$. With $x_0=(7/60)/\sqrt{2\delta}$, the union
+bound and Mills' upper bound imply
+\begin{align*}
+ \PP(\text{partial rejection})
+ &\le\frac9{20}\overline\Phi(x_0)\\
+ &\le\frac{27}{7\sqrt\pi}\sqrt\delta
+                         \exp\left(-\frac{49}{14400\delta}\right)\\
+ &<\frac{18}{7}\sqrt\delta\,e^{-1568/225}
+ <\frac{\sqrt\delta}{400}.
+\end{align*}
+Here $\pi>9/4$ and the rational Taylor lower bound
+$\sum_{k=0}^{30}(1568/225)^k/k!>7200/7$ is sufficient.
+Combining this bound with \eqref{eq:lossgain} and \eqref{eq:loss}
+gives a deficit at least
+$\sqrt\delta(159/10000-1/400)>\sqrt\delta/80$. Only bivariate conditional distributions were used,
+so a singular joint law presents no difficulty.
+\end{proof}
+
+\subsection{A quantitative bound near a weighted perfect pair}
+\begin{lemma}\label{lem:weightedstrongmargin}
+For multiplicities $(2,1,1)$, write $M=\max_{i<j}|\gamma_{ij}|$.
+If $4999/5000\le M<1$, then
+\[
+ F_{211}(\Gamma)\le\frac1{20}
+       -\min\left\{\frac{\sqrt{1-M}}{80},\frac1{10000}\right\}.
+\]
+In particular, if $4999/5000\le M\le99993/100000$, the deficit is at least $1/10000$.
+The statement uses the arithmetic assumptions for the one-dimensional
+integral certificate below.
+\end{lemma}
+\begin{proof}
+Choose and align a strongest representative pair $X,Y$, write its
+correlation as $a=M=1-2\eta^2$, and put
+$X=sU+\eta V$, $Y=sU-\eta V$, $s=\sqrt{1-\eta^2}$.
+Here $U,V$ are independent standard normals and
+$0<\eta\le1/100$. The combined multiplicity $w$ of the selected
+pair is either 2 or 3; the remaining representative $W$ has multiplicity
+$4-w$. Let $q=|\operatorname{Corr}(U,W)|$.
+
+Replace every physical copy of $X,Y$ by $U$, preserving the total of
+four tests. With $g=3/25$, a new rejection caused by splitting requires
+$\eta|V|\ge g$. Indeed, a crossing containing both selected
+representatives persists by averaging when their signs agree. Opposite
+signs require a displacement at least $c_4>g$. A crossing containing
+only one selected representative has rank $k\le3$; when
+$\eta|V|<g$, its magnitude implies $|U|>c_{k+1}$. Contraction increases
+the available multiplicity by at least one, so a rank-$k+1$ crossing
+persists. A crossing containing neither representative is unchanged.
+Consequently
+\[
+ G\le2\overline\Phi(g/\eta)
+ \le\frac{25}{3}\eta e^{-72}<10^{-8}\eta.
+\]
+
+First suppose $q\le7/50$. Retain all four sign choices in
+\[
+ 0<|V|<23/20,\qquad c_w<|U|<c_w+\eta|V|/s.
+\]
+For both $w=2$ and $w=3$, this strip lies below $u_*=1127/500$,
+the smaller selected magnitude is below $c_w$, and both selected
+magnitudes are below $c_{w-1}$. Write
+$W=q'U+bV+E$, where $|q'|=q$ and $E$ is independent of $(U,V)$,
+with variance $\sigma^2=1-(q')^2-b^2$.
+On $|E|\le(59/50)\sigma$,
+\[
+ |W|\le q u_*+\sqrt{1-q^2}
+       \sqrt{(23/20)^2+(59/50)^2}<c_4.
+\]
+The displayed expression increases for $0\le q\le7/50$; its endpoint
+bound is checked by interval arithmetic. Thus contraction rejects at
+rank $w$, while the split vector does not reject at any rank. The loss
+probability is at least
+\[
+ 4\eta\phi(u_*)[\phi(0)-\phi(23/20)]
+        [2\Phi(59/50)-1]>0.0185044297\eta.
+\]
+This holds also when $\sigma=0$, since then the residual condition has
+probability one. Subtracting the gain gives a deficit of at least
+$(9/500)\eta>\sqrt{1-M}/80$ relative to the contracted probability, which
+is at most $1/20$ by Proposition~\ref{prop:two-reps}.
+
+Next suppose $7/50\le q\le4999/5000$. For two representatives with
+multiplicities $(u,4-u)$, take $u=1,2$ by exchanging the representatives
+if necessary, and set $a_u=u/80$ and $b_u=(4-u)/80$.
+Their deficit from $1/20$ equals
+\[
+ D_u(q)=\int_0^{a_u}\{f_q(p)-f_q(p+b_u)\}\,dp,
+\quad
+ f_q(p)=\overline\Phi\!\left(\frac{c_4-qc(p)}{\sqrt{1-q^2}}\right)
+       +\overline\Phi\!\left(\frac{c_4+qc(p)}{\sqrt{1-q^2}}\right),
+\]
+where $c(p)=\Phi^{-1}(1-p/2)$. This follows by expanding the union
+of the two early crossings and the final joint crossing. The function
+$f_q$ decreases in $p$: differentiating its expression in $c(p)$
+gives a nonnegative derivative for nonnegative $q,c(p)$.
+For $0=p_0<\cdots<p_N=a_u$, therefore,
+\[
+ D_u(q)\ge\sum_{j=1}^N(p_j-p_{j-1})
+       \max\{0,f_q(p_j)-f_q(p_{j-1}+b_u)\}.
+\]
+No infinite quantile at $p=0$ is needed. Outward interval evaluation
+on 23 closed intervals covering $[7/50,4999/5000]$, with $N=512$,
+proves $D_u(q)\ge101/10^6$ for both $u$. A separate replay with
+$N=1024$ validates each same correlation interval. The files
+\nolinkurl{weighted_strong_margin_certificate.json} and
+\nolinkurl{weighted_strong_margin_replay.json} contain every interval
+and lower bound. Subtracting $G<10^{-10}$ leaves a deficit exceeding
+$1/10000$.
+
+Finally suppose $q\ge4999/5000$. Align $W$ with $U$. Since
+$|\operatorname{Corr}(V,W)|\le\sqrt{1-q^2}$, both correlations of
+$W$ with the selected representatives are at least
+\[
+ \sqrt{1-10^{-4}}\frac{4999}{5000}
+ -\frac1{100}\sqrt{1-(4999/5000)^2}
+ >0.9995500187>\frac{2047}{2048}.
+\]
+All four physical coordinates are thus in the full-copy neighborhood.
+With $\delta=\max(1-\rho_{ij})$, the selected pair gives
+$\delta\ge1-M$. Theorem~\ref{thm:fullcopy} gives deficit
+$\sqrt\delta/80\ge\sqrt{1-M}/80$. Combining the three cases proves
+the profile. Its uniform-margin special case follows from
+$7/100000>(80/10000)^2$. The remaining exact comparisons are checked
+in \nolinkurl{weighted_boundary_profile_certificate.json}.
+\end{proof}
+
+\subsection{The global weighted bound}
+\begin{theorem}[Three representatives with multiplicities $(2,1,1)$]
+\label{thm:weighted-global}
+Under the arithmetic assumptions stated below, the recorded subdivision
+and its numerical revalidation establish
+\[
+ F_{211}(\Gamma)\le\frac1{20}\qquad(\Gamma\in\mathcal C_3).
+\]
+Consequently, the four-test inequality holds whenever at least one
+correlation has absolute value one.
+\end{theorem}
+\begin{proof}
+The weak-correlation region is covered by Appendix~\ref{sec:hermite}; the
+near-perfect-pair region is covered by Lemma~\ref{lem:weightedstrongmargin} and Proposition~\ref{prop:two-reps}.
+The canonical reduction below leaves six compact root cells. Their
+complete binary subdivisions have 13,678 nodes, including 6,836 splits
+and 6,842 leaves. The leaf counts are 5,250 interval upper bounds,
+180 positive-dependence bounds, 1,100 empty feasible sets, 78 feasible
+ascent exclusions, and 234 nonstationarity exclusions. The exact tree
+checker finds no pending cells. Recalculation validates all 5,562 leaves
+requiring numerical interval enclosures.
+
+If a probability exceeded $1/20$, continuity on the compact correlation
+space would yield a global maximizer exceeding $1/20$. Sign changes and
+permutations put it in one of the canonical cells, allowing all three
+placements of the repeated coordinate. Every terminal cell either
+excludes its feasibility, bounds its probability by $1/20$, or excludes
+its being a global maximizer, as proved in Section~\ref{sec:verification}. This is a contradiction.
+If $|\Sigma_{ij}|=1$, then $Z_i=\pm Z_j$ almost surely and their
+two-sided $p$-values agree; the four-test problem is exactly this weighted
+three-representative problem.
+\end{proof}
+
+\subsection{The quantitative weighted cover}
+\begin{theorem}\label{thm:weighted-margin-0001}
+Under the stated interval-arithmetic assumptions,
+\[
+ F_{211}(\Gamma)\le\frac1{20}-\frac1{10000},\qquad
+ \frac12\le\max_{i<j}|\gamma_{ij}|\le\frac{99993}{100000}.
+\]
+This includes singular three-dimensional correlation matrices.
+\end{theorem}
+\begin{proof}
+The exhaustive subdivision has an empty frontier, and all $2,863$ new
+numerical leaves have passed numerical replay.
+
+The initial forest is reconstructed from the previously revalidated
+global weighted cover, intersected with the present domain. Only
+previous interval leaves whose explicit deficits are at least $1/10000$
+are inherited as quantitative bounds: there are $3,198$ such leaves.
+The $1,100$ inherited infeasibility exclusions are checked exactly.
+No qualitative positive-dependence classification or maximizer exclusion
+is inherited as a probability deficit. The remaining source cells and
+the additional upper strip are subdivided afresh.
+
+The generated forest has $7,819$ recorded nodes. Besides the inherited
+leaves, it contains $509$ binary splits, $132$ additional semidefinite
+exclusions, $2,863$ interval leaves, $16$ applications of
+Lemma~\ref{lem:weightedstrongmargin}, and one application of the sharpened
+full-copy bound. Every numerical leaf was re-evaluated by
+\nolinkurl{verify_weighted_margin_strong_pair.py}, with the seeded option,
+and satisfied the quantitative target. The checker also reconstructed
+the entire forest, checked the source-file hashes, and recomputed the
+scalar and one-dimensional bounds used by the analytic near-pair
+shortcut. The machine-readable completion report is
+\nolinkurl{weighted_margin_seeded_verification.json}.
+It records $4,447$ inherited or analytic leaves and $2,863$ revalidated
+numerical leaves, with no pending cells. 
+Together with the exact source-tree reconstruction, these accepted
+leaves exhaust the six weighted canonical chambers.
+\end{proof}
+\section{Contraction of a strongest pair}\label{sec:contraction}
+The weighted bound applies only to exact copies. To use it for $r\ge R_*$ we compare the original vector with the one in which the strongest pair is replaced by a single common value, and bound the change in rejection probability.
+
+Write $Z_1=sU+\eta V$, $Z_2=sU-\eta V$, where
+$s=\sqrt{1-\eta^2}$ and $U,V$ are independent standard normals.
+Let $H$ and $H^c$ be the original and contracted rejection indicators,
+the latter replacing $(Z_1,Z_2)$ by $(U,U)$.
+
+\begin{lemma}
+If $0<\eta\le57/1000$, then
+$\Pr(H=1,H^c=0)<(17/10000)\eta$, without restrictions on the
+remaining two coordinates. If additionally
+$|\operatorname{Corr}(U,Z_j)|\le1/2$ for $j=3,4$, then
+\[
+ F(\Sigma)\le F_{211}(\Gamma)-\eta/2500,
+ \qquad \Gamma=\operatorname{Cov}(U,Z_3,Z_4).
+\]
+The scalar numerical bounds below use the interval-arithmetic
+assumptions and are recorded in
+\nolinkurl{stronger_pair_contraction_certificate.json}.
+\end{lemma}
+\begin{proof}
+Put $e=57/1000$ and $s_*=\sqrt{1-e^2}$.
+If a rejecting set at rank $k$ includes neither split coordinate, its
+crossing persists under contraction. If it includes both with the same
+sign, averaging also preserves the crossing. Opposite signs require
+$\eta|V|\ge c_k\ge c_4$.
+If it includes exactly one split coordinate, then $k\le3$ and a gain
+requires both $|U|<c_{k+1}$ and $s|U|+\eta|V|\ge c_k$.
+Consequently the gain is at most
+\[
+ 4\sum_{k=1}^3\int_0^{c_{k+1}}
+ \phi(u)\overline\Phi((c_k-su)/\eta)\,du
+ +2\overline\Phi(c_4/\eta).
+\]
+Set $u=c_{k+1}-\eta v$. The inequalities
+$\phi(c_{k+1}-\eta v)\le\phi(c_{k+1})e^{c_{k+1}ev}$ and
+$(c_k-sc_{k+1})/\eta+sv\ge(c_k-c_{k+1})/e+s_*v$
+show that the $k$th integral divided by $\eta$ is at most
+$\phi(c_{k+1})J(A_k,B_k,s_*)$, where
+\[
+ \begin{aligned}
+ J(A,B,C)&=\int_0^\infty e^{Av}\overline\Phi(B+Cv)\,dv\\
+ &=\frac{e^{-AB/C+A^2/(2C^2)}\overline\Phi(B-A/C)
+              -\overline\Phi(B)}{A},\\
+ A_k&=c_{k+1}e,\qquad B_k=(c_k-c_{k+1})/e.
+ \end{aligned}
+\]
+Integration by parts gives the displayed identity. The verified sum of
+the gain coefficients is less than $0.001658495<17/10000$.
+For the opposite-sign term, Mills' inequality and
+$c_4^2/(2e^2)>500$, together with $e^{500}>500^{20}/20!$,
+give a coefficient below $1.04\times10^{-36}$.
+
+For the loss, use all four choices of signs in
+\[
+ 0<|V|<7/10,\qquad c_2<|U|<c_2+\eta|V|/s.
+\]
+Here $|U|<2283/1000=:u_*$, one split magnitude is below $c_2$,
+and both are below $c_1$. Write
+$Z_j=a_jU+b_jV+E_j$, with the centered residual pair independent of
+$(U,V)$ and $\sigma_j^2=\operatorname{Var}(E_j)=1-a_j^2-b_j^2$.
+On $|E_j|\le(63/100)\sigma_j$, Cauchy--Schwarz yields
+\[
+ |Z_j|\le |a_j|u_*+\sqrt{1-a_j^2}
+             \sqrt{(7/10)^2+(63/100)^2}
+ \le \frac{u_*}{2}+\frac{\sqrt3}{2}
+             \sqrt{(7/10)^2+(63/100)^2}<c_4.
+\]
+The maximization over $|a_j|\le1/2$ has its maximum at $1/2$;
+this follows by differentiating the preceding expression.
+For positive residual variances, standardize the residuals
+and change one sign so that their correlation is $r\ge0$. The probability
+of the central square $[-h,h]^2$, $h=63/100$, has correlation derivative
+$2\{\phi_r(h,h)-\phi_r(h,-h)\}\ge0$. At independence its probability is
+$[2\Phi(h)-1]^2$, which therefore remains a lower bound for every
+correlation, including the singular endpoints by continuity. If a
+residual variance is zero, its condition holds with probability one and
+the same lower bound remains valid. Hence the contracted vector rejects and the original does not,
+and the loss is at least
+\[
+ 4\eta\phi(u_*)[\phi(0)-\phi(7/10)]
+           [2\Phi(63/100)-1]^2 > (21/10000)\eta.
+\]
+We used $1/s\ge1$ when integrating the width of the loss strip.
+Subtracting the gain proves the contraction estimate.
+\end{proof}
+
+\begin{theorem}[Strongest-pair reduction]\label{thm:strongpair-993502}
+Under the stated interval-arithmetic assumptions, every
+$\Sigma\in\mathcal C_4$ with
+$\max|\rho_{ij}|\ge496751/500000=0.993502$ obeys the Simes bound.
+\end{theorem}
+\begin{proof}
+The quantitative weighted bound needed below is
+Theorem~\ref{thm:weighted-margin-0001}, whose completed certificate and
+analytic boundary argument are given in the preceding section.
+First suppose $a=\max|\rho_{ij}|<1$. Align and choose a pair attaining
+$a$, and set $t=\eta^2=(1-a)/2\le(57/1000)^2$.
+For each outside variable, write $x=\operatorname{Corr}(U,Z_j)$ and
+$b=\operatorname{Corr}(V,Z_j)$. Maximality implies
+$|sx+\eta b|,|sx-\eta b|\le a$, hence $|x|\le a/s$.
+Also $|\operatorname{Corr}(Z_3,Z_4)|\le a$.
+Consequently the contracted maximum $M=\max|\gamma_{ij}|$ satisfies
+\[
+ M\le\frac a{s}=\frac{1-2t}{\sqrt{1-t}}\le1-t<1.
+\]
+The second inequality follows by squaring: the difference of the
+right and left numerators is $t(1-t-t^2)\ge0$, since $0<t<1/2$.
+If $M\le1/2$, apply the contraction lemma and the established global
+weighted theorem. If $1/2\le M\le99993/100000$, apply
+Theorem~\ref{thm:weighted-margin-0001} and the unconditional gain:
+\[
+ F(\Sigma)\le F_{211}(\Gamma)+(17/10000)\eta<1/20,
+\]
+since $(17/10000)(57/1000)<1/10000$.
+Finally, if $M\ge99993/100000$, Lemma~\ref{lem:weightedstrongmargin}
+gives deficit at least
+\[
+ \min\left\{\frac{\sqrt{1-M}}{80},\frac1{10000}\right\}
+ \ge\min\left\{\frac\eta{80},\frac1{10000}\right\}
+ >\frac{17}{10000}\eta.
+\]
+The splitting gain is smaller than this deficit. This proves the
+result for $a<1$ without a separate near-perfect-pair subdivision.
+For $a=1$, apply the result to $(1-\varepsilon)\Sigma+\varepsilon I_4$
+and let $\varepsilon\downarrow0$. The rejection probability is continuous:
+its discontinuity set lies in finitely many fixed normal-threshold
+hyperplanes, each of zero probability because every marginal has
+variance one.
+\end{proof}
+
+\section{Verification of finite covariance partitions}\label{sec:verification}
+Sections~\ref{sec:low}--\ref{sec:contraction} reduce the theorem to finitely many statements about trivariate Gaussian expectations over covariance cells. This section states precisely how each such statement is certified.
+
+The certificates combine exact rational decisions with outward numerical
+enclosures. They assume IEEE754 round-to-nearest basic arithmetic,
+correctly rounded square roots and neighboring-number operations, and
+no unsafe reassociation. Table construction and finite bin checks use
+integer or rational arithmetic. The proof has not been formalized in a
+proof assistant or independently reviewed.
+
+\subsection{A covariance derivative for triple-bin functions}
+For a bin function $g$ of three coordinates, fix a pair $(i,j)$ and let
+$k$ be the remaining coordinate. With bin positions understood in their
+original order, set
+\begin{align*}
+ D_{ab}(u)&=g(a,b,u)-g(a+1,b,u)-g(a,b+1,u)+g(a+1,b+1,u),\\
+ M_{ab}^{\pm}&=\mathbb E[D_{ab}(b_k)\mid Z_i=c_{a+1},Z_j=\pm c_{b+1}].
+\end{align*}
+Differentiating the Gaussian density with respect to the correlation
+gives its mixed coordinate derivative. Two integrations by parts and
+pairing globally reversed threshold signs therefore give
+\begin{equation}\label{eq:gradient}
+ \partial_{\rho_{ij}}\mathbb E_\Gamma g
+ =2\sum_{a,b=0}^3\{
+ \phi_{\rho_{ij}}(c_{a+1},c_{b+1})M_{ab}^+
+ -\phi_{\rho_{ij}}(c_{a+1},-c_{b+1})M_{ab}^-\}.
+\end{equation}
+Along $\Gamma(t)=I+t(\Gamma-I)$ this gives
+\[
+ \mathbb E_\Gamma g=\sum_{a,b,c}p_ap_bp_cg(a,b,c)
+ +\int_0^1\sum_{i<j}\gamma_{ij}
+             \partial_{\rho_{ij}}\mathbb E_{\Gamma(t)}g\,dt.
+\]
+For a singular endpoint use the limit from $t<1$. Pair correlations are
+bounded away from $\pm1$ in the covered roots, and the finite jumps are
+bounded, so the derivative formula admits a bounded endpoint enclosure.
+\subsection{Canonical domain and exact feasibility}
+Permuting the three representatives and changing their signs reduces
+their correlations to $(a,b,sd)$, where
+\[
+ 0\le d\le b\le a<1,\qquad s\in\{-1,1\}.
+\]
+The two largest absolute correlations share a vertex, which is assigned
+index zero. All three possible placements of the repeated representative
+are retained. For the global weighted calculation the roots cover $7/16\le a\le4999/5000$.
+The other calculations use the domains specified in their statements.
+
+\begin{lemma}[A feasibility corner]
+Let a rectangular cell have lower bounds $A,B,L$ and upper bound $H$
+for $d$, with $0\le L\le\min(A,B)$ and all correlations below one.
+The maximum determinant over the cell is attained at
+\[
+ (a,b,d)=(A,B,L)\quad(s=-1),\qquad
+ (a,b,d)=(A,B,\operatorname{proj}_{[L,H]}(AB))\quad(s=1).
+\]
+In particular, a negative value at this corner excludes the entire cell.
+\end{lemma}
+\begin{proof}
+For $s=-1$, the determinant
+$1-a^2-b^2-d^2-2abd$ decreases in every nonnegative coordinate.
+For $s=1$, it equals
+$(1-a^2)(1-b^2)-(d-ab)^2$, so maximization in $d$ gives the stated
+projection $d_*$. The resulting envelope decreases in $a$ and $b$.
+Indeed, its derivative in $a$ is $-2a+2bd_*$. If $d_*\le ab$, this
+is at most $-2a(1-b^2)$. Otherwise $d_*=L\le a$ and $b\le1$ give
+the same required nonpositivity. The argument for $b$ is identical.
+The one-sided derivatives at projection transitions obey these bounds.
+All determinant decisions are made with rational arithmetic.
+\end{proof}
+
+In the positive chamber, $d\ge ab$ makes the three off-diagonal
+entries of the precision matrix nonpositive: their numerators are
+$bd-a$, $ad-b$, and $ab-d$. The absolute Gaussian law is then
+$\mathrm{MTP}_2$ \cite{karlinrinott,karlinrinottabs,sarkar2008}, and its two-sided $p$-values are
+positively regression dependent. Repeating a coordinate preserves this
+property: an increasing event in the repeated vector pulls back to an
+increasing event in the original vector, and conditioning on either copy
+conditions on the same original coordinate. The Simes bound follows
+from \cite{benjaminiyekutieli}. Singular limits follow by continuity;
+shrinking correlations toward zero preserves these precision signs in
+the canonical three-dimensional chamber.
+
+\subsection{Outward elementary functions and path integration}
+For all trivariate bin functions used here, the covariance derivative
+has one remaining conditional coordinate. It uses only univariate normal
+distribution functions. The implementation expands the event into singleton terms,
+pair terms, and the residual $V$ used in the weighted Hermite argument.
+The mixed jumps of $V$ vanish when the remaining $p$-value exceeds
+$1/20$. Expressing their conditional expectations through tail
+probabilities substantially reduces interval cancellation.
+For value enclosures, a further exact rearrangement subtracts the
+unconditional tail $(u+1)/80$ from each conditional tail at cutoff
+$c_{u+1}$. The subtracted terms are collected into a function of the
+selected pair correlation alone. Subdivision of this one-dimensional
+function retains its cancellations without subdividing the covariance
+cell. The absolute normal tail increases in the absolute conditional
+mean; when that mean is below the cutoff, it also increases in conditional
+standard deviation. These monotonicities give additional outward bounds.
+
+For a selected correlation $r$ and the two remaining correlations
+$p,q$, conditioning at values $x,y$ gives
+\begin{align*}
+ \mu&=\frac{(p+q)(x+y)}{2(1+r)}
+       +\frac{(p-q)(x-y)}{2(1-r)},\\
+ v&=1-\frac{(p+q)^2}{2(1+r)}
+       -\frac{(p-q)^2}{2(1-r)}.
+\end{align*}
+Equal cutoffs are treated symbolically, so that $x-y=0$ or $x+y=0$
+is retained exactly when applicable. For the path
+$\Gamma(t)=I+t(\Gamma-I)$, positive semidefiniteness gives
+$v\ge1-t$. This follows by minimizing the quadratic form defining the
+Schur complement and using $\Gamma(t)\succeq(1-t)I$.
+
+The elementary-function tables are generated with outward fixed-point
+arithmetic at scale $2^{160}$, on a mesh $h=2^{-12}$. The exponential
+table extends to $80$, and the normal distribution table to $12$.
+Taylor remainders and the bound $\exp(-72)<2^{-100}$ enclose the
+omitted tails. Concavity of $\Phi$ on the positive axis and
+$\sup|\Phi''|<1/4$ bound its linear-interpolation error by $h^2/32$.
+Convexity of $\exp(-x)$ bounds its interpolation error on a cell starting
+at $x$ by $h^2\exp(-x)/8$. Table entries are converted outward to
+binary64. Subsequent arithmetic uses outward neighboring floating-point
+numbers; no library exponential or normal-distribution evaluation is
+used in the certificate calculation.
+
+These calculations assume IEEE754 round-to-nearest basic arithmetic,
+correctly rounded square roots and neighboring-number operations, and
+no unsafe reassociation. The Python and compiled implementations are
+cross-checked. Such implementation audits are not a formal verification
+of the compiler or hardware.
+
+On an integration segment of width $w$, an interval enclosure of the
+integrand supplies a direct range bound. Where interval differentiation
+gives $|f''|\le M$, the midpoint enclosure has additional radius
+$Mw^3/24$. The intersection of the two bounds is retained. Segments
+touching a singular endpoint can use the range bound alone. The
+resulting integral encloses the exact probability, subject to the
+explicit arithmetic assumptions above.
+
+\subsection{From a reference point to a whole cell}
+Let $C$ be a covariance cell, $r_0$ a feasible reference, and $G_i$
+an interval enclosing the $i$th correlation derivative over the feasible
+part of the coordinatewise hull of $C$ and $r_0$. Convexity of the positive semidefinite cone gives
+\[
+ F(r)\le U_0+\sum_i\sup\{g\delta:g\in G_i,
+                  \ \delta\in C_i-r_{0i}\},\qquad r\in C,
+\]
+where $U_0$ is a certified upper bound at $r_0$. For distinct
+trivariate correlation matrices with all pair correlations strictly
+between $-1$ and $1$, the open connecting segment is positive definite.
+Otherwise its endpoints have a common nonzero null vector $v$. No entry
+of $v$ can vanish, since each two-coordinate principal matrix is positive
+definite. But the equations $\Gamma v=0$, with unit diagonal, have
+coefficient determinant $-2v_1v_2v_3\ne0$ for the three off-diagonal
+entries. They therefore determine those entries uniquely, contradicting
+distinctness. Thus the derivative bound can be integrated on the open
+segment, and probability continuity includes both singular endpoints.
+Coincident endpoints require no variation bound. The derivative
+formula remains uniformly bounded on cells whose pair correlations are
+bounded away from one in absolute value.
+
+On cells with a positive lower conditional variance, a sharper bound
+uses $\Delta=r-r_0$ and $f(t)=F(r_0+t\Delta)$:
+\[
+ F(r)\le U_0+\nabla F(r_0)^{\mathsf T}\Delta
+       +\tfrac12\Delta^{\mathsf T}\nabla^2F(r_0)\Delta
+       +\tfrac16\sup_{0\le t\le1}f'''(t).
+\]
+All terms on the right are enclosed over the entire displacement box.
+Directional interval differentiation of the boundary-density formula
+supplies the third derivative. A certified Gershgorin test can establish
+that the reference Hessian is negative semidefinite, in which case the
+quadratic upper bound is replaced by zero. Failure of a derivative
+enclosure triggers subdivision or the first-derivative bound; it never
+counts as a successful cell.
+
+\subsection{Excluding possible global maximizers}
+The subdivision can also use a leaf that excludes a global maximum,
+without asserting a pointwise probability bound on that leaf. The
+distinction is essential to the certificate's interpretation.
+
+\begin{lemma}[Feasible ascent on an enlarged cell]
+Let $C$ be a closed correlation cell, and enlarge each coordinate interval
+by $\eta>0$ to obtain $C^+$, still within $(-1,1)^3$. Let $T$ be a fixed
+positive definite correlation matrix. Suppose interval bounds for the
+gradient on the feasible positive definite part of $C^+$ establish
+\[
+ \sum_e(T_e-r_e)\,\partial_eF(q)\ge L>0
+ \quad\text{for every }r\in C,\ q\in C^+\text{ feasible and positive definite}.
+\]
+Then no feasible point in $C$ can be a global maximizer of $F$ over all
+three-dimensional correlation matrices.
+\end{lemma}
+\begin{proof}
+Fix a feasible $r\in C$. The segment $r(s)=(1-s)r+sT$ is positive
+definite for $s>0$. Since correlation entries differ by at most two,
+$r(s)\in C^+$ for $0\le s\le\eta/4$. Integrating the displayed
+derivative bound from $\varepsilon$ to $s$, then letting
+$\varepsilon\downarrow0$, gives
+$F(r(s))-F(r)\ge sL>0$. Gaussian probability continuity justifies the
+limit even when $r$ is singular.
+\end{proof}
+
+The implementation takes $\eta=2^{-20}$. Candidate targets are the
+identity and matrices of the form $(1-\eta)T_0+\eta I$, where $T_0$
+has either one signed perfect pair or three signed copies. All targets
+are positive definite. A second exclusion applies if all eight corner
+matrices of a cell are positive definite and a gradient coordinate is
+bounded strictly away from zero. Convexity makes the entire cell positive
+definite, and a global maximum cannot have that nonzero derivative.
+Canonical ordering faces impose no restriction on this argument: the
+maximization problem concerns all correlation matrices, so local feasible
+perturbations may leave the chosen canonical chamber.
+
+\subsection{Reference reuse and one-factor integration}
+An accepted numerical reference can be reused in nearby covariance cells.
+The reference need not lie inside the new cell. The derivative enclosure
+is then evaluated on the coordinatewise hull of the reference and the
+cell. Every segment joining the reference to a feasible covariance in
+the cell is positive semidefinite by convexity, so the same integral
+gradient bound applies. The Taylor alternative uses derivatives along
+these segments and includes its full remainder. The verifier retains
+the actual reference used in each accepted leaf, rather than silently
+substituting a different cell center.
+References are also reused across array symmetries: all $125$ rational
+entries are compared for each proposed coordinate permutation, and the
+reference covariance is permuted accordingly. Independent coordinate
+sign changes preserve every two-sided bin. The numerical replay starts
+with an empty reference cache and only reuses enclosures freshly obtained
+during that replay. Generation may seed its cache from previous log
+entries, but those entries never bypass numerical replay.
+
+For a nonnegative bin function $g$ and positive triple correlations
+$(a,b,c)$ satisfying $ab\le c$, $ac\le b$, and $bc\le a$, set
+\[
+ \lambda_1^2=ab/c,\qquad\lambda_2^2=ac/b,\qquad
+ \lambda_3^2=bc/a.
+\]
+The representation $Z_i=\lambda_iU+\sqrt{1-\lambda_i^2}E_i$, with
+independent standard normals, has the required covariance. If
+$p_{ij}(u)$ is the conditional probability of bin $j$ for coordinate $i$,
+then
+\[
+ \mathbb E g=2\int_0^\infty\phi(u)
+       \sum_{j,k,l=0}^4g(j,k,l)p_{1j}(u)p_{2k}(u)p_{3l}(u)\,du.
+\]
+Conditional bin probabilities are differences of univariate Gaussian
+tails. Interval evaluation on subintervals of $[0,8]$ gives Darboux
+bounds; the omitted tail is at most $2\|g\|_\infty\phi(8)/8$.
+Zero residual variances are allowed in this version.
+
+When the residual standard deviations are at least $10^{-8}$, a
+midpoint enclosure is also used. Write $G(u)$ for the conditional sum
+above. Nonnegative tensor sums bound $|G|$, $|G'|$, and $|G''|$ by
+$M_0,M_1,M_2$ on each integration subinterval. Consequently
+\[
+ |(2\phi G)''(u)|\le
+ 2\phi(u)\{ |u^2-1|M_0+2|u|M_1+M_2\}.
+\]
+An interval of length $h$ contributes a midpoint error at most
+$h^3\sup|(2\phi G)''|/24$. The derivative bounds are formed by the
+product rule, retaining absolute bounds on every first and second
+conditional-bin derivative.
+
+All array coefficients are checked to be exactly representable dyadic
+rationals between zero and two. Positive floating tensor sums use an
+additional relative inflation of $2^{-20}$, larger than the standard
+$ku/(1-ku)$ bound for the enforced budget $k<10^8$ and unit roundoff
+$u=2^{-53}$. Derivative inputs are bounded by $10^{30}$, and an
+absolute $10^{-200}$ allowance dominates possible underflow propagation.
+The remaining normal functions and interval operations use the previously
+specified arithmetic assumptions. These assumptions are part of the
+certificate, not an assertion of formal verification of the numerical
+libraries. If the factor conditions fail, the covariance-path enclosure
+is used instead.
+
+\subsection{Grouped conditional probabilities in the gradient}
+At a fixed pair of normal thresholds, let $d_0,\ldots,d_4$ be the
+mixed bin difference of the three-variable array as the remaining bin
+varies. Its conditional expectation is
+\[
+ d_4+\sum_{j=0}^3(d_j-d_{j+1})T_j,
+ \qquad 0\le T_0\le T_1\le T_2\le T_3\le1,
+\]
+where the $T_j$ are nested conditional tail probabilities. Their
+individual interval bounds and their order constraints define a
+four-dimensional polytope. Every vertex has each constant block of
+$T_j$ pinned to an interval endpoint. A dynamic program over the
+eight available endpoints therefore bounds the linear expression,
+using outward rounding at every product and sum. The threshold-pair
+density is multiplied only after this conditional expression has been
+bounded. We intersect both the direct and independently centered
+forms with the original gradient enclosure. This preserves all
+previously valid enclosures while reducing dependency overestimation.
+The conditional mean and variance are also enclosed using three
+algebraically identical regression formulas. For pair correlation $r$
+and cross-correlations $p,q$, in addition to the sum/difference form
+we use
+\[
+ \begin{aligned}
+ v&=1-p^2-\frac{(q-rp)^2}{1-r^2}
+  =1-q^2-\frac{(p-rq)^2}{1-r^2},\\
+ \mu&=px+\frac{(q-rp)(y-rx)}{1-r^2}
+     =qy+\frac{(p-rq)(x-ry)}{1-r^2}.
+ \end{aligned}
+\]
+Intersecting these outward enclosures reduces interval dependency
+without imposing an additional covariance assumption. Infeasible boxes
+with an empty intersection retain the original conservative enclosure.
+Finally, the enclosing rectangle for conditional mean and standard
+deviation is partitioned into four closed rectangles by splitting each
+coordinate interval once. On each rectangle the nested-tail linear
+program is enclosed separately. The hull of those four answers is
+intersected with the original answer. The union covers the entire
+original parameter rectangle, so this refinement preserves validity
+without any distributional assumption beyond the conditional normal law.
+
+\subsection{A corrected midpoint enclosure for the covariance path}
+Let $f(t)$ denote the covariance-path integrand on a dyadic interval
+of width $h$ and midpoint $m$. Normalized interval Taylor arithmetic
+encloses $f_n(t)=f^{(n)}(t)/n!$. Taylor's theorem, followed by integration
+of the even powers about $m$, gives the enclosure
+\[
+ \int_{m-h/2}^{m+h/2} f(t)\,dt
+ \in h[f_0(m)]+\frac{h^3}{12}[f_2(m)]
+       +\frac{h^5}{80}[f_4([m-h/2,m+h/2])].
+\]
+The first and third powers integrate to zero. The fourth-order
+remainder interval may be asymmetric; multiplication by the positive
+fourth power preserves its order. These derivative enclosures are
+computed by the existing analytic normal-CDF Taylor recurrences,
+without numerical differentiation. The result is intersected with
+the direct integrand-range enclosure. If a derivative bound is
+unavailable, only the latter is retained. Adaptive dyadic subdivision
+and outward accumulation of all segment bounds produce the final
+integral enclosure. The original second-order midpoint method remains
+an optional fallback. These alternatives change the calculation, not
+the acceptance criterion for a covariance cell.
+
+\subsection{Exhaustion and replay}
+Each root is specified by rational endpoints. Every binary split records
+its exact children, whose union is the parent. The checker reconstructs
+the frontier from the roots and compares it with the stored frontier;
+an empty frontier is required for completion. It also checks determinant
+exclusions, array inequalities and feasible reference matrices exactly.
+Every numerical leaf is recomputed using outward enclosures. Cached
+re-evaluations are accepted only when the node, data and mathematical
+kernel digests agree. The floating optimizers and quadratures used to
+propose cells or pair arrays supply no verification decision.
+
+The companion manifest identifies the source files, rational arrays,
+trees, replay records and kernel digests. A tree reconstruction alone
+does not establish the probability bounds. The companion instructions
+identify the four completion reports and give the commands for a fresh
+numerical replay of every partition.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Certificate & Recorded nodes & Numerical leaves checked & Pending\\\midrule
+Global weighted bound & $13,678$ & $5,562$ & $0$\\
+Weighted margin & $7,819$ & $2,863$ & $0$\\
+Symmetric triple bound & $5,076$ & $2,456$ & $0$\\
+Separated middle region & $53,548$ & $25,634$ & $0$\\
+\bottomrule\end{tabular}
+\end{center}
+The weighted-margin forest also uses $3,198$ quantitative leaves from
+the global weighted calculation. Numerical leaves in the latter include
+the $312$ maximizer exclusions explained above. The three finite Hermite
+certificates were recomputed in a separate copy, with all mathematical
+fields identical to the original records.
+
+
+\section{Conclusion and outlook}\label{sec:conclusion}
+We proved that the Simes test applied to four two-sided Gaussian
+$p$-values has size at most $0.05$ for every correlation matrix,
+singular ones included. The argument divides the correlation space by its
+largest absolute correlation. Up to $r=9/10$ a symmetric triple majorant
+together with a weak-correlation Hermite bound suffices. On
+$[9/10,R_*]$ two triple arrays that single out the strongest pair take
+over. Above $R_*$ a quantitative contraction reduces the problem to the
+weighted $(2,1,1)$ three-representative bound, which we proved globally
+and with an explicit margin away from a perfect pair. In every region the
+four-dimensional probability is controlled only through trivariate or
+bivariate marginals. This is what makes an exhaustive certificate
+feasible: $36{,}515$ numerical leaves across four partitions, each
+re-evaluated by a replay that shares no cached enclosure with the
+search that produced it.
+
+The result is conditional on the computational model of
+\cref{sec:verification}. The interval enclosures assume IEEE754
+round-to-nearest arithmetic, correctly rounded square roots and no unsafe
+reassociation, and the implementation has been cross-checked but not
+formally verified. Nor has the proof been examined by an external human
+referee. We regard both as the natural next steps before the statement is
+treated as settled.
+
+Several extensions suggest themselves. The same three-region scheme
+applies verbatim to other fixed levels, but the dyadic arrays $A$, $B$
+and $g$ were tuned to $\alpha=1/20$, and margins such as
+$4\mu-1/20=11/256000$ show how little room the low region leaves; a
+level-uniform statement for four tests would need majorants with a
+continuous dependence on $\alpha$. Five or more tests raise a sharper
+difficulty. Triple majorants of a five-variable indicator must absorb ten
+triples instead of four, and the strongest-pair contraction then lands on
+weighted four-representative problems, whose covariance cells are
+six-dimensional. Whether lower-dimensional majorants remain strong enough
+there, or whether a recursive contraction over successive strongest pairs
+can replace them, is the main open question this work raises. Finally,
+the weighted bound of \cref{sec:weighted} holds for arbitrary copy counts
+of two representatives (\cref{prop:two-reps}); extending its three-representative
+version beyond multiplicities $(2,1,1)$ would bring the conjecture for
+unrestricted Gaussian dependence closer, and a formalization of the
+interval kernels in a proof assistant would remove the arithmetic
+assumption altogether.
+
+\section*{Statement on AI use}
+The manuscript, its proofs and the verification code were produced with
+the AI system Codex, and a second AI system (Claude) independently
+re-derived the exact inequalities and analytic constants and replayed
+every numerical certificate from an empty cache; no human specialist has
+yet reviewed the argument.
+
+\section*{Code and data availability}
+The rational arrays, subdivision trees, replay records, kernel digests
+and all verification scripts are available at
+\url{https://github.com/Yu-Jusang/simes-four-gaussian}. Its
+\texttt{READ\_ME.txt} lists the commands for a fresh numerical replay of
+every partition and for recomputing the finite constants.
+
+\appendix
+\section{Weak-correlation certificates}\label{sec:hermite}
+This appendix gives the finite coefficients and infinite-tail bound used
+near independence. It applies to $h$ in four dimensions, the weighted
+indicator $h_{211}$ in three dimensions, and the symmetric function $g$
+in Lemma~\ref{lem:sym-clean}. Let $Q=N_d(0,I_d)$ and use probabilists'
+Hermite polynomials $\operatorname{He}_n$. Write $e$ for an edge of the
+complete graph, $n=(n_e)$, $j=\sum_e n_e$, and
+$d_i(n)=\sum_{e\ni i}n_e$. The correlation expansion for a bin function $f$
+has coefficients
+\[
+ \mathbb E_\Gamma f=\mathbb E_Qf+\sum_{j\ge2}\sum_{|n|=j}C_n\prod_e\gamma_e^{n_e},
+ \qquad C_n=\frac{\mathbb E_Q[f\prod_i\operatorname{He}_{d_i(n)}(Z_i)]}{\prod_e n_e!}.
+\]
+Odd vertex degrees vanish. This identity follows by expanding the Gaussian
+density ratio in the orthogonal Hermite basis. The assumption
+$(d-1)r<1$, used at all radii below, ensures $L^2(Q)$ convergence.
+Each moment is a finite bin sum. For positive even $n$ its univariate
+integrals are differences of
+$2\phi(c_k)\operatorname{He}_{n-1}(c_k)$; for degree zero they are $p_k$.
+The recurrence $\operatorname{He}_{n+1}(x)=x\operatorname{He}_n(x)-
+n\operatorname{He}_{n-1}(x)$ gives exact interval enclosures.
+
+\subsection{Finite degrees}
+Retain the sign of every pure-edge even coefficient. For mixed terms,
+use $b_n=\max(C_n,0)$ if all edge exponents are even and $b_n=|C_n|$
+otherwise. Weighted arithmetic--geometric mean gives
+\[
+ \prod_e|\gamma_e|^{n_e}\le\sum_e\frac{n_e}{j}|\gamma_e|^j.
+\]
+Combining these terms with the pure coefficient gives an edge coefficient
+$A_{j,e}$ satisfying $T_j\le\sum_e A_{j,e}|\gamma_e|^j$.
+Thus for $j\ge3$ its contribution is at most
+$q\max(0,\max_e A_{j,e})r^{j-2}$, where $q=\sum_e\gamma_e^2$.
+At degree two retain the largest (negative) quadratic coefficient.
+Only positive higher-degree totals are replaced by a radius bound.
+
+\subsection{The likelihood remainder}
+Average the Gaussian likelihood over coordinate sign changes. At the
+equicorrelation perturbation $r(J_d-I_d)$ its squared $L^2(Q)$ norm is
+$M_d(r)=\sum_{j\ge0}N_j^{(d)}r^{2j}$, where
+\begin{align*}
+ M_3(r)&=\frac1{4\sqrt{(1-3r^2)^2-4r^6}}
+          +\frac3{4\sqrt{(1+r^2)^2-4r^6}},\\
+ M_4(r)&=\frac1{8\sqrt{(1-9r^2)(1-r^2)^3}}
+ +\frac1{2(1-r^2)\sqrt{1+2r^2+9r^4}}
+ +\frac3{8(1-r^2)(1+3r^2)}.
+\end{align*}
+Indeed, the inner product for perturbations $A$ and $SAS$, where $S$
+is a diagonal sign matrix, is $\det(I-ASAS)^{-1/2}$. Averaging over sign
+matrices gives these formulas. Each $N_j^{(d)}$ is a squared Hermite norm
+and is nonnegative. For $B_D^{(d)}=M_d-\sum_{j=0}^DN_j^{(d)}r^{2j}$,
+coefficient comparison gives
+\[
+ \Big\|\sum_{j>D}\overline\ell_j(\Gamma)\Big\|_2
+ \le\frac{q}{r^2}\sqrt{B_D^{(d)}(r)}.
+\]
+To see this, every degree-$j$ edge monomial has absolute value at most
+$qr^{j-2}$. The likelihood coefficients at equicorrelation are
+nonnegative. Add all edge configurations with the same vertex degrees
+before squaring; this matters in dimension four. Orthogonality proves
+the stated norm bound.
+
+For each function use a decomposition
+$f=\mu+\sum_i f_i+\sum_{i<j}K_{ij}+V$, with the one-coordinate
+components having constant expectations under every correlation matrix.
+For even $D$, a pair likelihood tail has norm
+$|\gamma_{ij}|^{D+2}/\sqrt{1-\gamma_{ij}^4}$. Therefore
+\begin{equation}\label{eq:clean-tail}
+ |\mathbb E_\Gamma f-P_D(\Gamma)|
+ \le q\left\{\frac{\|V\|_2}{r^2}\sqrt{B_D^{(d)}(r)}
+       +\max_{i<j}\|K_{ij}\|_2\frac{r^D}{\sqrt{1-r^4}}\right\},
+\end{equation}
+where $P_D$ is the full degree-$D$ probability polynomial.
+
+For $h$ and $h_{211}$, put $t=1/80$, use weights $w=(1,1,1,1)$
+or $w=(2,1,1)$, and take
+\begin{align*}
+ I_i&=\mathbf1\{P_i\le w_it\},\\
+ K_{ij}&=\mathbf1\{w_it<P_i\le(w_i+w_j)t,\ w_jt<P_j\le(w_i+w_j)t\}\\
+       &\hspace{1em}-\mathbf1\{P_i\le w_it,P_j\le w_jt\}.
+\end{align*}
+Set $V=f-\sum I_i-\sum K_{ij}$. Exact bin sums give $\mathbb E_QV=0$
+and $\|K_{ij}\|_2^2=2w_iw_jt^2$. For $g$, use its independent-law
+orthogonal projections onto one and two coordinates, with $V$ the
+remaining three-coordinate component. The requisite norms are
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Function & $\|V\|_2^2$ & $\max\|K_{ij}\|_2^2$\\\midrule
+$h$ & $3/32000$ & $1/3200$\\
+$h_{211}$ & $3/64000$ & $1/1600$\\
+$g$ & $16784879/1048576000000$ & $222923963/3145728000000$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{Exact evaluations and conclusions}
+All entries below are rounded outward from rational intervals. The
+``finite'' column is the positive higher-degree contribution divided by
+$q$, and ``tail'' is the coefficient in braces in \eqref{eq:clean-tail}.
+\begin{center}\small
+\begin{tabular}{@{}lccrrr@{}}\toprule
+Function & $r$ & $D$ & $-c_2$, lower & Finite, upper & Tail, upper\\\midrule
+$h$ & $7/25$ & 20 & $.00228709748$ & $.00010581747$ & $.00077282390$\\
+$h_{211}$ & $7/16$ & 20 & $.00228318202$ & $.00035427220$ & $.00087838859$\\
+$g$ & $9/20$ & 40 & $.00104711157$ & $.00039594959$ & $.00010104507$\\
+\bottomrule\end{tabular}
+\end{center}
+Subtracting the last two columns from the fourth yields respectively
+more than $1/1000$, $1/1000$, and $3/10000$. Hence
+\[
+ F\le1/20-q/1000\quad(r\le7/25),\qquad
+ F_{211}\le1/20-q/1000\quad(r\le7/16),
+\]
+and $\mathbb E_\Gamma g\le\mu-3q/10000$ for $r\le9/20$.
+
+The coefficient and tail calculations use integer interval arithmetic at
+scale $2^{160}$. Quantile brackets are verified by integrating the normal
+density with exact Taylor remainder bounds. Hermite moments use the
+polynomial recurrence above. For a polynomial $p(z)=\sum p_iz^i$ with
+$p_0=1$, the coefficients of $p(z)^{-1/2}=\sum a_nz^n$ satisfy
+\[
+ a_0=1,\qquad a_n=-\frac1{2n}\sum_{i=1}^{\min(\deg p,n)}p_i(2n-i)a_{n-i}.
+\]
+This rational recurrence computes the required likelihood norms.
+Integer square roots enclose the remaining roots outward. Exact bin
+enumeration checks each residual norm independently of these series.
+The companion certificates record the rational endpoints, allowing
+verification without reliance on the rounded decimal table.
+\begin{thebibliography}{9}
+\bibitem{simes}
+R. J. Simes (1986).
+An improved Bonferroni procedure for multiple tests of significance.
+\emph{Biometrika} \textbf{73}(3), 751--754.
+\bibitem{zhang}
+X. Zhang (2026).
+\emph{Exact Simes inequalities for two-sided Gaussian tests}.
+arXiv:2611.02513v1.
+\url{https://arxiv.org/abs/2611.02513}.
+\bibitem{karlinrinott}
+S. Karlin and Y. Rinott (1980).
+Classes of orderings of measures and related correlation inequalities.
+I. Multivariate totally positive distributions.
+\emph{Journal of Multivariate Analysis} \textbf{10}(4), 467--498.
+\url{https://doi.org/10.1016/0047-259X(80)90065-2}.
+\bibitem{benjaminiyekutieli}
+Y. Benjamini and D. Yekutieli (2001).
+The control of the false discovery rate in multiple testing under dependency.
+\emph{The Annals of Statistics} \textbf{29}(4), 1165--1188.
+\url{https://doi.org/10.1214/aos/1013699998}.
+\bibitem{karlinrinottabs}
+S. Karlin and Y. Rinott (1981).
+Total positivity properties of absolute value multinormal variables
+with applications to confidence interval estimates and related
+probabilistic inequalities.
+\emph{The Annals of Statistics} \textbf{9}(5), 1035--1049.
+\url{https://doi.org/10.1214/aos/1176345583}.
+\bibitem{sarkar2008}
+S. K. Sarkar (2008).
+On the Simes inequality and its generalization.
+\emph{IMS Collections} \textbf{1}, 231--242.
+\url{https://doi.org/10.1214/193940307000000167}.
+\url{https://arxiv.org/abs/0805.2322}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1400 @@
+{
+  "scope": "Selected whole-cell bounds, not an exhaustive cover",
+  "records": [
+    {
+      "name": "equicorr_0.6",
+      "radius": "1/20",
+      "result": {
+        "scope": "Unresolved; empirical estimate used only to skip an expensive attempt",
+        "risk": {
+          "risk_upper": 0.01586564057886614,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.05335079494160276,
+            0.05335079494160264
+          ],
+          "linear": [
+            -0.0007695029410460081,
+            0.0007695029410460063
+          ],
+          "quadratic": [
+            -0.0001989626072789924,
+            9.485075913340241e-05
+          ],
+          "third_derivative": [
+            -0.09000772127212016,
+            0.09000772127212035
+          ],
+          "taylor_risk": [
+            -0.0009684655483250007,
+            0.01586564057886614
+          ]
+        },
+        "certified": false
+      }
+    },
+    {
+      "name": "equicorr_0.6",
+      "radius": "1/40",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ],
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ],
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ],
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ],
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ],
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ]
+        ],
+        "reference": [
+          "3/5",
+          "3/5",
+          "3/5",
+          "3/5",
+          "3/5",
+          "3/5"
+        ],
+        "majorant_sha256": "171891d298be0489a09b6bf6da8147bf89c01bc77e2205316414a2e0574893c9",
+        "probability_upper": 0.04972408734175708,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.0014338652913601297,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.013329659342724383,
+            0.013329659342724383
+          ],
+          "linear": [
+            -0.0003847514705230057,
+            0.0003847514705230057
+          ],
+          "quadratic": [
+            -4.97406518197486e-05,
+            2.3712689783350812e-05
+          ],
+          "third_derivative": [
+            -0.006152406786322635,
+            0.006152406786322635
+          ],
+          "taylor_risk": [
+            -0.00043449212234275444,
+            0.0014338652913601297
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "171891d298be0489a09b6bf6da8147bf89c01bc77e2205316414a2e0574893c9",
+          "independent_majorant_expectation": "12811/256000",
+          "majorant_expectation_enclosure": [
+            0.04220035792519189,
+            0.048290222050396944
+          ],
+          "segments": 8,
+          "exact_rational_PSD_check": true,
+          "elapsed": 1.2985565662384033,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.125,
+              "lo": -0.00022831479352336816,
+              "hi": 8.771937337840857e-05,
+              "jet": true
+            },
+            {
+              "left": 0.125,
+              "right": 0.25,
+              "lo": -0.0003928145192172105,
+              "hi": -2.885221141085502e-05,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.375,
+              "lo": -0.0005790451358250197,
+              "hi": -0.0001358684094346485,
+              "jet": true
+            },
+            {
+              "left": 0.375,
+              "right": 0.5,
+              "lo": -0.0007854059190817343,
+              "hi": -0.00024187619429893024,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.625,
+              "lo": -0.001015579787777838,
+              "hi": -0.00034110358980237826,
+              "jet": true
+            },
+            {
+              "left": 0.625,
+              "right": 0.75,
+              "lo": -0.0012769424486809473,
+              "hi": -0.00041363105348277563,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.0015845363401385648,
+              "hi": -0.0004175084691191089,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.0019799718805632214,
+              "hi": -0.0002616261454329814,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "equicorr_0.6",
+      "radius": "1/100",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ],
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ],
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ],
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ],
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ],
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ]
+        ],
+        "reference": [
+          "3/5",
+          "3/5",
+          "3/5",
+          "3/5",
+          "3/5",
+          "3/5"
+        ],
+        "majorant_sha256": "171891d298be0489a09b6bf6da8147bf89c01bc77e2205316414a2e0574893c9",
+        "probability_upper": 0.048495265485880894,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.0002050434354839421,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.0022136368344943718,
+            0.0022136368344943718
+          ],
+          "linear": [
+            -0.00015390058820920435,
+            0.00015390058820920435
+          ],
+          "quadratic": [
+            -7.958504291159987e-06,
+            3.7940303653362305e-06
+          ],
+          "third_derivative": [
+            -0.00028409290145640865,
+            0.00028409290145640865
+          ],
+          "taylor_risk": [
+            -0.0001618590925003644,
+            0.0002050434354839421
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "171891d298be0489a09b6bf6da8147bf89c01bc77e2205316414a2e0574893c9",
+          "independent_majorant_expectation": "12811/256000",
+          "majorant_expectation_enclosure": [
+            0.04220035792519189,
+            0.048290222050396944
+          ],
+          "segments": 8,
+          "exact_rational_PSD_check": true,
+          "elapsed": 1.1238436698913574,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.125,
+              "lo": -0.00022831479352336816,
+              "hi": 8.771937337840857e-05,
+              "jet": true
+            },
+            {
+              "left": 0.125,
+              "right": 0.25,
+              "lo": -0.0003928145192172105,
+              "hi": -2.885221141085502e-05,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.375,
+              "lo": -0.0005790451358250197,
+              "hi": -0.0001358684094346485,
+              "jet": true
+            },
+            {
+              "left": 0.375,
+              "right": 0.5,
+              "lo": -0.0007854059190817343,
+              "hi": -0.00024187619429893024,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.625,
+              "lo": -0.001015579787777838,
+              "hi": -0.00034110358980237826,
+              "jet": true
+            },
+            {
+              "left": 0.625,
+              "right": 0.75,
+              "lo": -0.0012769424486809473,
+              "hi": -0.00041363105348277563,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.0015845363401385648,
+              "hi": -0.0004175084691191089,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.0019799718805632214,
+              "hi": -0.0002616261454329814,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "equicorr_minus0.3",
+      "radius": "1/20",
+      "result": {
+        "scope": "Unresolved; empirical estimate used only to skip an expensive attempt",
+        "risk": {
+          "risk_upper": 0.005207128252502931,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.006770545392261487,
+            0.006770545392261484
+          ],
+          "linear": [
+            -0.0005294685752498333,
+            0.000529468575249833
+          ],
+          "quadratic": [
+            -6.777334737347908e-05,
+            1.0425840981389971e-05
+          ],
+          "third_derivative": [
+            -0.028003403017630216,
+            0.028003403017630234
+          ],
+          "taylor_risk": [
+            -0.0005972419226233126,
+            0.005207128252502931
+          ]
+        },
+        "certified": false
+      }
+    },
+    {
+      "name": "equicorr_minus0.3",
+      "radius": "1/40",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            -0.32500000000000007,
+            -0.27499999999999997
+          ],
+          [
+            -0.32500000000000007,
+            -0.27499999999999997
+          ],
+          [
+            -0.32500000000000007,
+            -0.27499999999999997
+          ],
+          [
+            -0.32500000000000007,
+            -0.27499999999999997
+          ],
+          [
+            -0.32500000000000007,
+            -0.27499999999999997
+          ],
+          [
+            -0.32500000000000007,
+            -0.27499999999999997
+          ]
+        ],
+        "reference": [
+          "-3/10",
+          "-3/10",
+          "-3/10",
+          "-3/10",
+          "-3/10",
+          "-3/10"
+        ],
+        "majorant_sha256": "308b8b791d0562eaae42b5b3a1231e1f92507094bc2ab875af0401e861c918e5",
+        "probability_upper": 0.04991125977499502,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.0005499799075385474,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.0017520201993259368,
+            0.0017520201993259331
+          ],
+          "linear": [
+            -0.0002647342876249175,
+            0.00026473428762491697
+          ],
+          "quadratic": [
+            -1.694333684336988e-05,
+            2.606460245347506e-06
+          ],
+          "third_derivative": [
+            -0.0016958349580096957,
+            0.0016958349580096955
+          ],
+          "taylor_risk": [
+            -0.0002816776244682875,
+            0.0005499799075385474
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "308b8b791d0562eaae42b5b3a1231e1f92507094bc2ab875af0401e861c918e5",
+          "independent_majorant_expectation": "2563/51200",
+          "majorant_expectation_enclosure": [
+            0.04803900424292889,
+            0.04936127986745646
+          ],
+          "segments": 6,
+          "exact_rational_PSD_check": true,
+          "elapsed": 1.0374047756195068,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.25,
+              "lo": -0.0002988914785277571,
+              "hi": 0.0001602999629803346,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.5,
+              "lo": -0.00052693558372865,
+              "hi": 7.985554626688337e-05,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.625,
+              "lo": -0.00020341932704338593,
+              "hi": -0.0001569721922457483,
+              "jet": true
+            },
+            {
+              "left": 0.625,
+              "right": 0.75,
+              "lo": -0.0002610313397760001,
+              "hi": -0.0002046971080827731,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.00032691551604871835,
+              "hi": -0.0002580451978189411,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.000402396261946571,
+              "hi": -0.00031775489364331517,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "equicorr_minus0.3",
+      "radius": "1/100",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            -0.31000000000000005,
+            -0.2899999999999999
+          ],
+          [
+            -0.31000000000000005,
+            -0.2899999999999999
+          ],
+          [
+            -0.31000000000000005,
+            -0.2899999999999999
+          ],
+          [
+            -0.31000000000000005,
+            -0.2899999999999999
+          ],
+          [
+            -0.31000000000000005,
+            -0.2899999999999999
+          ],
+          [
+            -0.31000000000000005,
+            -0.2899999999999999
+          ]
+        ],
+        "reference": [
+          "-3/10",
+          "-3/10",
+          "-3/10",
+          "-3/10",
+          "-3/10",
+          "-3/10"
+        ],
+        "majorant_sha256": "308b8b791d0562eaae42b5b3a1231e1f92507094bc2ab875af0401e861c918e5",
+        "probability_upper": 0.04987355776655538,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.00011834378737137604,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.0003454013348118124,
+            0.0003454013348118124
+          ],
+          "linear": [
+            -0.00010589371504996772,
+            0.00010589371504996772
+          ],
+          "quadratic": [
+            -2.7109338949392173e-06,
+            4.170336392556075e-07
+          ],
+          "third_derivative": [
+            -7.21982320929161e-05,
+            7.21982320929161e-05
+          ],
+          "taylor_risk": [
+            -0.00010860464894490696,
+            0.00011834378737137604
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "308b8b791d0562eaae42b5b3a1231e1f92507094bc2ab875af0401e861c918e5",
+          "independent_majorant_expectation": "2563/51200",
+          "majorant_expectation_enclosure": [
+            0.04764826546839832,
+            0.049755213979184
+          ],
+          "segments": 5,
+          "exact_rational_PSD_check": true,
+          "elapsed": 0.7353689670562744,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.25,
+              "lo": -0.0002988914785277571,
+              "hi": 0.0001602999629803346,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.5,
+              "lo": -0.00052693558372865,
+              "hi": 7.985554626688337e-05,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.75,
+              "lo": -0.0008551894413499583,
+              "hi": 3.2264811399011736e-05,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.00032691551604871835,
+              "hi": -0.0002580451978189411,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.000402396261946571,
+              "hi": -0.00031775489364331517,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "one_edge_0.9",
+      "radius": "1/20",
+      "result": {
+        "scope": "Unresolved; empirical estimate used only to skip an expensive attempt",
+        "risk": {
+          "risk_upper": 0.008275864424271006,
+          "method": "first_derivative",
+          "first_derivative_risk": [
+            -0.008275864424271001,
+            0.008275864424271006
+          ]
+        },
+        "certified": false
+      }
+    },
+    {
+      "name": "one_edge_0.9",
+      "radius": "1/40",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.8749999999999999,
+            0.9250000000000002
+          ],
+          [
+            -0.025000000000000005,
+            0.025000000000000005
+          ],
+          [
+            -0.025000000000000005,
+            0.025000000000000005
+          ],
+          [
+            -0.025000000000000005,
+            0.025000000000000005
+          ],
+          [
+            -0.025000000000000005,
+            0.025000000000000005
+          ],
+          [
+            -0.025000000000000005,
+            0.025000000000000005
+          ]
+        ],
+        "reference": [
+          "9/10",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "majorant_sha256": "b89cffadef25d8d9e95ad551918669fe7c722ca55ab1ac196bb387ce4586c512",
+        "probability_upper": 0.049668145117204875,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.0018534239101559537,
+          "method": "first_derivative",
+          "first_derivative_risk": [
+            -0.0018534239101559537,
+            0.0018534239101559537
+          ],
+          "linear": [
+            -0.0003093518057938248,
+            0.0003093518057938248
+          ],
+          "quadratic": [
+            -6.1143310291321895e-06,
+            7.199593659097272e-06
+          ],
+          "third_derivative": [
+            -0.02410983374276721,
+            0.02410983374276721
+          ],
+          "taylor_risk": [
+            -0.00031546613682295713,
+            0.00433485702324746
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "b89cffadef25d8d9e95ad551918669fe7c722ca55ab1ac196bb387ce4586c512",
+          "independent_majorant_expectation": "25637/512000",
+          "majorant_expectation_enclosure": [
+            0.044090266361654445,
+            0.04781472120704892
+          ],
+          "segments": 6,
+          "exact_rational_PSD_check": true,
+          "elapsed": 0.9634313583374023,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.25,
+              "lo": -0.00043023426138593627,
+              "hi": 0.00014897383117319022,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.5,
+              "lo": -0.0009603206429496417,
+              "hi": -0.00010027111959760466,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.625,
+              "lo": -0.0005283131402624058,
+              "hi": -0.000379401644300356,
+              "jet": true
+            },
+            {
+              "left": 0.625,
+              "right": 0.75,
+              "lo": -0.0007859880642561248,
+              "hi": -0.0005582219173934493,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.0012852244637126089,
+              "hi": -0.0006981912579930998,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.001991918690778806,
+              "hi": -0.0006704323098397835,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "one_edge_0.9",
+      "radius": "1/100",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.8899999999999999,
+            0.9100000000000001
+          ],
+          [
+            -0.010000000000000002,
+            0.010000000000000002
+          ],
+          [
+            -0.010000000000000002,
+            0.010000000000000002
+          ],
+          [
+            -0.010000000000000002,
+            0.010000000000000002
+          ],
+          [
+            -0.010000000000000002,
+            0.010000000000000002
+          ],
+          [
+            -0.010000000000000002,
+            0.010000000000000002
+          ]
+        ],
+        "reference": [
+          "9/10",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "majorant_sha256": "b89cffadef25d8d9e95ad551918669fe7c722ca55ab1ac196bb387ce4586c512",
+        "probability_upper": 0.04984138558971182,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.00017371556449148937,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.000368654585686372,
+            0.000368654585686372
+          ],
+          "linear": [
+            -0.0001237407223175316,
+            0.0001237407223175316
+          ],
+          "quadratic": [
+            -9.782929646611506e-07,
+            1.1519349854555937e-06
+          ],
+          "third_derivative": [
+            -0.0002929374431310127,
+            0.0002929374431310127
+          ],
+          "taylor_risk": [
+            -0.00012471901528219283,
+            0.00017371556449148937
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "b89cffadef25d8d9e95ad551918669fe7c722ca55ab1ac196bb387ce4586c512",
+          "independent_majorant_expectation": "25637/512000",
+          "majorant_expectation_enclosure": [
+            0.040626286767377666,
+            0.04966767002522033
+          ],
+          "segments": 3,
+          "exact_rational_PSD_check": true,
+          "elapsed": 0.6532700061798096,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.5,
+              "lo": -0.0023684700072105374,
+              "hi": 0.0005961241274816807,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.75,
+              "lo": -0.0020518327683902767,
+              "hi": -0.0005076089087963344,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 1.0,
+              "lo": -0.0050256760820215,
+              "hi": -0.000493110818465031,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "mixed",
+      "radius": "1/20",
+      "result": {
+        "scope": "Unresolved; empirical estimate used only to skip an expensive attempt",
+        "risk": {
+          "risk_upper": 0.0044335025096692285,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.0074211236022283964,
+            0.007421123602228394
+          ],
+          "linear": [
+            -0.0004820329997262948,
+            0.0004820329997262942
+          ],
+          "quadratic": [
+            -6.708652510127514e-05,
+            1.1477316062385401e-05
+          ],
+          "third_derivative": [
+            -0.02363995316328327,
+            0.023639953163283278
+          ],
+          "taylor_risk": [
+            -0.0005491195248275702,
+            0.0044335025096692285
+          ]
+        },
+        "certified": false
+      }
+    },
+    {
+      "name": "mixed",
+      "radius": "1/40",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ],
+          [
+            0.17499999999999996,
+            0.22500000000000003
+          ],
+          [
+            0.07499999999999998,
+            0.12500000000000003
+          ],
+          [
+            -0.12500000000000003,
+            -0.07499999999999998
+          ],
+          [
+            0.17499999999999996,
+            0.22500000000000003
+          ],
+          [
+            0.27499999999999997,
+            0.32500000000000007
+          ]
+        ],
+        "reference": [
+          "3/5",
+          "1/5",
+          "1/10",
+          "-1/10",
+          "1/5",
+          "3/10"
+        ],
+        "majorant_sha256": "9d44a928b53f27fec195e0703aa28a426664369d6433d01e3e3d4842aeadd397",
+        "probability_upper": 0.04985362374657156,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.0005023308197674607,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.001895161492484237,
+            0.001895161492484237
+          ],
+          "linear": [
+            -0.00024101649986314817,
+            0.00024101649986314817
+          ],
+          "quadratic": [
+            -1.6771631275318876e-05,
+            2.869329015596361e-06
+          ],
+          "third_derivative": [
+            -0.0015506699453322972,
+            0.001550669945332296
+          ],
+          "taylor_risk": [
+            -0.00025778813113846717,
+            0.0005023308197674607
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "9d44a928b53f27fec195e0703aa28a426664369d6433d01e3e3d4842aeadd397",
+          "independent_majorant_expectation": "25631/512000",
+          "majorant_expectation_enclosure": [
+            0.0475107868929273,
+            0.0493512929268041
+          ],
+          "segments": 6,
+          "exact_rational_PSD_check": true,
+          "elapsed": 0.8443746566772461,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.25,
+              "lo": -0.0004594997721848947,
+              "hi": 0.00031139890201638704,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.5,
+              "lo": -0.0006611111408473999,
+              "hi": 0.0001721823267966817,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.625,
+              "lo": -0.00023184909590847892,
+              "hi": -0.00018084727470164165,
+              "jet": true
+            },
+            {
+              "left": 0.625,
+              "right": 0.75,
+              "lo": -0.00030381677940127805,
+              "hi": -0.0002501592730457301,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.0003919318524975844,
+              "hi": -0.0003327685241563028,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.0005015513412330352,
+              "hi": -0.0004290601051053171,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "mixed",
+      "radius": "1/100",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ],
+          [
+            0.18999999999999997,
+            0.21000000000000002
+          ],
+          [
+            0.08999999999999998,
+            0.11000000000000001
+          ],
+          [
+            -0.11000000000000001,
+            -0.08999999999999998
+          ],
+          [
+            0.18999999999999997,
+            0.21000000000000002
+          ],
+          [
+            0.2899999999999999,
+            0.31000000000000005
+          ]
+        ],
+        "reference": [
+          "3/5",
+          "1/5",
+          "1/10",
+          "-1/10",
+          "1/5",
+          "3/10"
+        ],
+        "majorant_sha256": "9d44a928b53f27fec195e0703aa28a426664369d6433d01e3e3d4842aeadd397",
+        "probability_upper": 0.04987327515514634,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.00010857261792954955,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.0003649098751100441,
+            0.00036490987511004466
+          ],
+          "linear": [
+            -9.640659994526016e-05,
+            9.640659994526022e-05
+          ],
+          "quadratic": [
+            -2.6834610040510594e-06,
+            4.5909264249542144e-07
+          ],
+          "third_derivative": [
+            -7.024155205076337e-05,
+            7.024155205076329e-05
+          ],
+          "taylor_risk": [
+            -9.909006094931125e-05,
+            0.00010857261792954955
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "9d44a928b53f27fec195e0703aa28a426664369d6433d01e3e3d4842aeadd397",
+          "independent_majorant_expectation": "25631/512000",
+          "majorant_expectation_enclosure": [
+            0.04710407231704596,
+            0.049764702537216786
+          ],
+          "segments": 5,
+          "exact_rational_PSD_check": true,
+          "elapsed": 0.623445987701416,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.25,
+              "lo": -0.0004594997721848947,
+              "hi": 0.00031139890201638704,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.5,
+              "lo": -0.0006611111408473999,
+              "hi": 0.0001721823267966817,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.75,
+              "lo": -0.000942380451191095,
+              "hi": -1.7596937334686575e-05,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.0003919318524975844,
+              "hi": -0.0003327685241563028,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.0005015513412330352,
+              "hi": -0.0004290601051053171,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "strong_positive",
+      "radius": "1/20",
+      "result": {
+        "scope": "Unresolved; empirical estimate used only to skip an expensive attempt",
+        "risk": {
+          "risk_upper": 0.01647812165143095,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.023735555975938193,
+            0.02373555597593818
+          ],
+          "linear": [
+            -0.0009854261542304986,
+            0.000985426154230497
+          ],
+          "quadratic": [
+            -0.00011783724675835595,
+            3.2348345831353e-05
+          ],
+          "third_derivative": [
+            -0.0927620829082145,
+            0.09276208290821455
+          ],
+          "taylor_risk": [
+            -0.001103263400988855,
+            0.01647812165143095
+          ]
+        },
+        "certified": false
+      }
+    },
+    {
+      "name": "strong_positive",
+      "radius": "1/40",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.6749999999999999,
+            0.7250000000000001
+          ],
+          [
+            0.4749999999999999,
+            0.5250000000000001
+          ],
+          [
+            0.37499999999999994,
+            0.42500000000000004
+          ],
+          [
+            0.27499999999999997,
+            0.32500000000000007
+          ],
+          [
+            0.17499999999999996,
+            0.22500000000000003
+          ],
+          [
+            0.5749999999999998,
+            0.6250000000000001
+          ]
+        ],
+        "reference": [
+          "7/10",
+          "1/2",
+          "2/5",
+          "3/10",
+          "1/5",
+          "3/5"
+        ],
+        "majorant_sha256": "fb8b1ff8e69418b3941ce9fbdf55174479fa76cfd0c4b3b953d779e707ebe65b",
+        "probability_upper": 0.04911862894695434,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.0012446284658947915,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.006032481978567937,
+            0.006032481978567929
+          ],
+          "linear": [
+            -0.000492713077115251,
+            0.0004927130771152504
+          ],
+          "quadratic": [
+            -2.945931168958921e-05,
+            8.0870864578383e-06
+          ],
+          "third_derivative": [
+            -0.0044629698139302095,
+            0.004462969813930213
+          ],
+          "taylor_risk": [
+            -0.0005221723888048404,
+            0.0012446284658947915
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "fb8b1ff8e69418b3941ce9fbdf55174479fa76cfd0c4b3b953d779e707ebe65b",
+          "independent_majorant_expectation": "25699/512000",
+          "majorant_expectation_enclosure": [
+            0.044237299765543046,
+            0.04787400048105954
+          ],
+          "segments": 7,
+          "exact_rational_PSD_check": true,
+          "elapsed": 0.8626205921173096,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.25,
+              "lo": -0.001235405893774999,
+              "hi": 0.000869600106507715,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.375,
+              "lo": -0.00031086116608437363,
+              "hi": -0.00018118647800134015,
+              "jet": true
+            },
+            {
+              "left": 0.375,
+              "right": 0.5,
+              "lo": -0.00044664329969409266,
+              "hi": -0.0002965181027074902,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.625,
+              "lo": -0.0006121627453641172,
+              "hi": -0.00043339744812443797,
+              "jet": true
+            },
+            {
+              "left": 0.625,
+              "right": 0.75,
+              "lo": -0.000817477448164667,
+              "hi": -0.0005930333927976412,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.0010800749911415613,
+              "hi": -0.0007682251717389193,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.0014534340652330644,
+              "hi": -0.0009165984070784199,
+              "jet": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "strong_positive",
+      "radius": "1/100",
+      "result": {
+        "scope": "Whole box intersected with the PSD correlation cone; not a global cover",
+        "box": [
+          [
+            0.6899999999999998,
+            0.7100000000000001
+          ],
+          [
+            0.48999999999999994,
+            0.5100000000000001
+          ],
+          [
+            0.38999999999999996,
+            0.41000000000000003
+          ],
+          [
+            0.2899999999999999,
+            0.31000000000000005
+          ],
+          [
+            0.18999999999999997,
+            0.21000000000000002
+          ],
+          [
+            0.5899999999999999,
+            0.6100000000000001
+          ]
+        ],
+        "reference": [
+          "7/10",
+          "1/2",
+          "2/5",
+          "3/10",
+          "1/5",
+          "3/5"
+        ],
+        "majorant_sha256": "fb8b1ff8e69418b3941ce9fbdf55174479fa76cfd0c4b3b953d779e707ebe65b",
+        "probability_upper": 0.049353099495998434,
+        "certified": true,
+        "risk": {
+          "risk_upper": 0.00022819933078943163,
+          "method": "second_order_with_third_remainder",
+          "first_derivative_risk": [
+            -0.001079947945262721,
+            0.0010799479452627213
+          ],
+          "linear": [
+            -0.00019708523084610257,
+            0.00019708523084610265
+          ],
+          "quadratic": [
+            -4.713489870334374e-06,
+            1.29393383325415e-06
+          ],
+          "third_derivative": [
+            -0.00017892099666044862,
+            0.0001789209966604485
+          ],
+          "taylor_risk": [
+            -0.000201798720716437,
+            0.00022819933078943163
+          ]
+        },
+        "reference_bound": {
+          "scope": "Individual Gaussian upper bound via an exact pointwise majorant",
+          "majorant_sha256": "fb8b1ff8e69418b3941ce9fbdf55174479fa76cfd0c4b3b953d779e707ebe65b",
+          "independent_majorant_expectation": "25699/512000",
+          "majorant_expectation_enclosure": [
+            0.042997690147369844,
+            0.049124900165209
+          ],
+          "segments": 6,
+          "exact_rational_PSD_check": true,
+          "elapsed": 0.818166971206665,
+          "certified": true,
+          "segment_data": [
+            {
+              "left": 0.0,
+              "right": 0.25,
+              "lo": -0.001235405893774999,
+              "hi": 0.000869600106507715,
+              "jet": true
+            },
+            {
+              "left": 0.25,
+              "right": 0.5,
+              "lo": -0.00199711408395167,
+              "hi": 0.0007731951034406318,
+              "jet": true
+            },
+            {
+              "left": 0.5,
+              "right": 0.625,
+              "lo": -0.0006121627453641172,
+              "hi": -0.00043339744812443797,
+              "jet": true
+            },
+            {
+              "left": 0.625,
+              "right": 0.75,
+              "lo": -0.000817477448164667,
+              "hi": -0.0005930333927976412,
+              "jet": true
+            },
+            {
+              "left": 0.75,
+              "right": 0.875,
+              "lo": -0.0010800749911415613,
+              "hi": -0.0007682251717389193,
+              "jet": true
+            },
+            {
+              "left": 0.875,
+              "right": 1.0,
+              "lo": -0.0014534340652330644,
+              "hi": -0.0009165984070784199,
+              "jet": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "elapsed": 13.492237091064453
+}

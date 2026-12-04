@@ -1,0 +1,15 @@
+{
+  "scope": "Trivariate symmetric-majorant quadratic domain, not unrestricted m4",
+  "complete_trivariate_certificate": true,
+  "state_sha256": "f549ce72d131ac6e4f2a9ac03d9bc4fb8e6b3a278f560209fa65d9389c2c1456",
+  "log_prefix_sha256": "fbd434379a4cf3ff5694d7a55276502c28aa3ab6d07256d776cc196e5252b160",
+  "kernel_sha256": "7ce78b70b5e554d604397256aafae1b01d8a327217fcdbadb4071ded991fd40e",
+  "processed_nodes": 5076,
+  "pending_nodes": 0,
+  "analytic_leaves_rechecked": 83,
+  "numeric_leaves": 2456,
+  "numeric_leaves_revalidated": 2456,
+  "fresh_replays_this_run": 2456,
+  "all_tree_assertions_passed": true,
+  "elapsed": 377.4539453983307
+}

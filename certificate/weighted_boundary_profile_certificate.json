@@ -1,0 +1,8 @@
+{
+  "scope": "Analytic boundary profile and exact gluing comparisons; not full m4",
+  "weighted_maximum_lower": "4999/5000",
+  "weighted_maximum_upper_exclusive": "1",
+  "profile": "min(sqrt(1-M)/80,1/10000)",
+  "strongest_pair_lower": "496751/500000",
+  "all_assertions_passed": true
+}

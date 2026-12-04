@@ -1,0 +1,7 @@
+{
+  "scope": "High-order bivariate Taylor component audit, not a Simes cover",
+  "checks": 15,
+  "maximum_order": 4,
+  "precision_decimal_digits": 65,
+  "elapsed": 20.90361738204956
+}

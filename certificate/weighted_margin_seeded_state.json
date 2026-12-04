@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE_UNVERIFIED",
+  "scope": "Seeded quantitative weighted-three subdomain",
+  "lower": "1/2",
+  "upper": "99993/100000",
+  "gap": "1/10000",
+  "processed": 7819,
+  "counts": {
+    "inherited_quantitative": 3198,
+    "inherited_PSD_empty": 1100,
+    "split": 509,
+    "PSD_empty": 132,
+    "interval": 2863,
+    "strong_weighted_boundary": 16,
+    "stronger_full_copy": 1
+  },
+  "queue": [],
+  "sources": {
+    "weighted_cover_pilot_state.json": "81bd2f7b72101e785f28253239a98e8f201ede476442c356daaf48edd1b383d3",
+    "weighted_cover_pilot_log.jsonl": "2e7fe59d1cd74e332704020d89676f4b3c6b005ae18ccba04dd3bbd869b48df8",
+    "weighted_cover_pilot_verification.json": "33f16a0c102cfcecae418766154cb9108c6d763ac9d0e66dbf881d68749cf91f",
+    "weighted_cover_pilot_leaf_verifications.jsonl": "1b50060373327199d7040a4a47654087eeb09e1654788a94abc70b7f69bfb09d"
+  },
+  "initial_forest_size": 6801,
+  "inherited_leaves": 4298,
+  "elapsed_this_run": 241.1787519454956
+}

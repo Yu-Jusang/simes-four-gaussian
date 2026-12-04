@@ -1,0 +1,47 @@
+{
+  "scope": "LOCAL ONLY: q=sum_{i<j} rho_ij^2 <= 1/250",
+  "quantiles": [
+    {
+      "k": 1,
+      "lo": "3122131843/1250000000",
+      "hi": "4995410949/2000000000",
+      "verified": true
+    },
+    {
+      "k": 2,
+      "lo": "5603506819/2500000000",
+      "hi": "22414027277/10000000000",
+      "verified": true
+    },
+    {
+      "k": 3,
+      "lo": "832111381/400000000",
+      "hi": "10401392263/5000000000",
+      "verified": true
+    },
+    {
+      "k": 4,
+      "lo": "3919927969/2000000000",
+      "hi": "9799819923/5000000000",
+      "verified": true
+    }
+  ],
+  "independent_mass": "1/20",
+  "h2": {
+    "lower": "-114354876833/25000000000000",
+    "upper": "-28588718619/6250000000000",
+    "approx_lower": -0.00457419507332,
+    "approx_upper": -0.00457419497904
+  },
+  "h3": {
+    "lower": "-2323876521/25000000000000",
+    "upper": "-9295496111/100000000000000",
+    "approx_lower": -9.295506084e-05,
+    "approx_upper": -9.295496111e-05
+  },
+  "h2_half_upper_bound": "-57/25000",
+  "h3_absolute_upper_bound": "1/10000",
+  "probability_bound": "F(Sigma) <= 1/20 - q/2500",
+  "rational_margin_before_relaxation": "13/30000",
+  "all_assertions_passed": true
+}

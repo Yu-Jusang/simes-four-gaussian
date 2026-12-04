@@ -1,0 +1,18 @@
+{
+  "scope": "Separated middle-region certificate with exact pair majorants",
+  "complete_certificate": true,
+  "config_sha256": "5efebb0e9b0f5822d03a8dcc85c3aa7523b1ab07ed432e4073c72e90a0e3bd4f",
+  "legacy_kernel_sha256": "0e1fdf68c7e2bde91c92650eb411a5eecbd434b81b70a6c7b7af0614c965e260",
+  "pair_kernel_sha256": "6d3c49b2b164e5790ec3dc5db7cee1e3e9d7c2dc20905e79c7ed314438317727",
+  "state_sha256": "9f4dc74195334fb2c5c5786e3c28b8005c62fc75943f9299ba88cdd1d61cc1e3",
+  "log_prefix_sha256": "ba50beb3a6a521802b95f86567914fc38613a9fde4c40cc50ab1c5d0fb35d447",
+  "processed": 53548,
+  "pending": 0,
+  "analytic_leaves": 1144,
+  "numerical_leaves": 25634,
+  "pair_majorant_leaves": 1557,
+  "numerical_leaves_revalidated": 25634,
+  "fresh": 7185,
+  "all_tree_assertions_passed": true,
+  "elapsed": 2414.709171295166
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "B2:1111111111111101110101011",
+    "reference": [
+      "508176273/512000000",
+      "244898243/256000000",
+      "239930733/256000000"
+    ],
+    "old": {
+      "enclosure": [
+        0.04940279789252543,
+        0.049909366751962024
+      ],
+      "deficit_integral_enclosure": [
+        -0.0005972021074745614,
+        -9.063324803799113e-05
+      ],
+      "segments": 44,
+      "elapsed_seconds": 4.326040506362915,
+      "certified_below_alpha": true,
+      "width_tolerance_met": false
+    },
+    "new": {
+      "deficit_integral_enclosure": [
+        -0.0005993381095644438,
+        -8.32937336969841e-05
+      ],
+      "segments": 21,
+      "method": "corrected_midpoint_fourth_order",
+      "elapsed_seconds": 1.5271830558776855
+    }
+  },
+  {
+    "id": "B2:1111111111111101110101100",
+    "reference": [
+      "507182771/512000000",
+      "49178349/51200000",
+      "238937231/256000000"
+    ],
+    "old": {
+      "enclosure": [
+        0.04913900168127479,
+        0.049888099746857276
+      ],
+      "deficit_integral_enclosure": [
+        -0.0008609983187252032,
+        -0.00011190025314273977
+      ],
+      "segments": 38,
+      "elapsed_seconds": 3.643982172012329,
+      "certified_below_alpha": true,
+      "width_tolerance_met": false
+    },
+    "new": {
+      "deficit_integral_enclosure": [
+        -0.0008395423283232972,
+        -0.00012937254714701603
+      ],
+      "segments": 20,
+      "method": "corrected_midpoint_fourth_order",
+      "elapsed_seconds": 1.4849538803100586
+    }
+  },
+  {
+    "id": "B2:1111111111111101110101101",
+    "reference": [
+      "508176273/512000000",
+      "49178349/51200000",
+      "238937231/256000000"
+    ],
+    "old": {
+      "enclosure": [
+        0.04957819824062062,
+        0.049616256013229054
+      ],
+      "deficit_integral_enclosure": [
+        -0.0004218017593793726,
+        -0.00038374398677096277
+      ],
+      "segments": 105,
+      "elapsed_seconds": 9.716569900512695,
+      "certified_below_alpha": true,
+      "width_tolerance_met": false
+    },
+    "new": {
+      "deficit_integral_enclosure": [
+        -0.00041882588087947624,
+        -0.00038626726289261407
+      ],
+      "segments": 32,
+      "method": "corrected_midpoint_fourth_order",
+      "elapsed_seconds": 2.2108702659606934
+    }
+  }
+]

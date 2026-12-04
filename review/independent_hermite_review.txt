@@ -1,0 +1,113 @@
+INDEPENDENT REVIEW: HERMITE APPENDIX AND FINITE MARGINAL REDUCTIONS
+2 December 2026
+
+Scope and conclusion
+--------------------
+I reviewed Appendix A of simes_four_paper_en.tex, the finite majorant
+reductions in Sections 2 and 3, and the corresponding exact-arithmetic
+coefficient generators. I did not assume that stored completion flags
+establish correctness. No fatal mathematical error was found in this
+assigned portion. This is not an endorsement of the entire theorem:
+the covariance integration kernels, all numerical leaves, strong-pair
+contraction, literature priority, and publication novelty are separate
+review obligations.
+
+Independent computations
+------------------------
+independent_hermite_checks.py imports no original proof modules. It uses
+Fraction arithmetic and symbolic matrix determinants. It independently
+checks all of the following, and exited successfully:
+
+1. The six-row symmetric g table dominates the four-test rejection
+   indicator through its four triple marginals on all 625 bin vectors.
+2. Its independent mean is 12811/1024000.
+3. Its independent Hoeffding third-component squared norm is
+   16784879/1048576000000 and its largest pair-component squared norm is
+   222923963/3145728000000, agreeing with the paper.
+4. The h and h211 residuals have mean zero, squared norms 3/32000 and
+   3/64000, and independent rejection probability 1/20.
+5. All 250 A/B entries satisfy the stated symmetries and all 625 separated
+   majorant inequalities. The arrays themselves, not audit booleans, are
+   read as exact rational numbers.
+6. Direct determinants of I-A*S*A*S for all 8 and 16 sign matrices
+   produce exactly the M3 and M4 formulas in the appendix. This check
+   does not import the original norm-coefficient recurrence.
+
+Analytic checks
+---------------
+The L2 likelihood expansion requires ||Gamma-I||_op<1. The sufficient
+bound (d-1)r<1 holds at every radius actually asserted: 3*(7/25)<1,
+2*(7/16)<1 and 2*(9/20)<1. Larger diagnostic radii do not enter the claim.
+
+The coefficient normalization is correct. The generating function
+exp(sum_{i<j} gamma_ij t_i t_j) yields a Hermite coefficient with edge
+factorials in the denominator. Odd vertex degrees vanish because every
+bin function is even in each Gaussian coordinate. Distinct edge
+configurations with the same vertex degrees must be added before
+squaring for the likelihood norm; the paper explicitly does this.
+
+For a degree-j monomial and q=sum gamma_e^2, weighted AM-GM gives
+product |gamma_e|^n_e <= sum (n_e/j)|gamma_e|^j <= q*r^(j-2).
+Coefficientwise comparison with the equicorrelation likelihood gives
+the q/r^2 factor in the likelihood-tail norm. This is conservative but
+valid. Orthogonality between Hermite total degrees then gives the square
+root of B_D. The limit at q=0 is immediate and needs no division by q.
+
+The pair tail for even D has squared norm sum_{k>=D/2+1} rho^(4k),
+so its norm is |rho|^(D+2)/sqrt(1-rho^4). Multiplying by each pair
+component norm and summing yields the stated q-scaled bound. For h and
+h211, the residual need not be a pure higher-order Hoeffding component:
+the triangle inequality plus Cauchy-Schwarz remains valid for the
+explicit residual V. No missing orthogonality assumption is needed.
+
+In certify_neighborhood.py:109-112, pure=c rather than pure+=c and the
+division of the total mixed bound by 6 are valid specifically because h
+is fully coordinate symmetric. Every pure edge coefficient is identical,
+and each edge receives the same aggregate AM-GM weight. The weighted and
+g generators retain explicit per-edge arrays instead.
+
+The fixed-point interval operations in certify_neighborhood.py round
+products, quotients and square roots outward. certify_local.py derives
+the normalizing constant from Machin's identity and rational alternating
+series. Its normal-tail quantile checks use strict rational inequalities.
+The alternating remainders are valid at the positive arguments used.
+Repeated interval powers lose precision but do not invalidate inclusion.
+Rounding reciprocal factorials before multiplication in legacy mode is
+also conservative; the later exact-scale mode is an accuracy improvement.
+
+The paper's three printed finite/tail rows are conservative outward
+roundings of the stored rational entries. Their implied margins are
+approximately .00140845614, .00105052125 and .00055011692, exceeding the
+claimed .001, .001 and .0003. I inspected the generators' recurrence and
+aggregation logic; I did not independently reimplement and regenerate
+every degree-20/40 coefficient in this review.
+
+The separated reduction does not assume independence between triples.
+Choosing the strongest pair gives both A triples the required domain;
+the B triples are covered over their full maximum-correlation domain.
+The two A and six B canonical placements account for the distinguished
+coordinate. The root definitions in separated_majorant_cover.py:130-134
+match these domains. Verification of all descendants is outside this
+review's independent computation.
+
+Expository improvements recommended before submission
+-----------------------------------------------------
+These are not identified counterexamples or missing hypotheses:
+- State explicitly why the /6 coefficient aggregation is valid for h.
+- Give the generating-function derivation of C_n and one line deriving
+  the Gaussian likelihood inner-product determinant identity. The current
+  appendix is correct but compressed at the two central identities.
+- Distinguish a rerun of existing coefficient code from an independently
+  implemented coefficient calculation. The present independent script
+  covers exact bin identities and determinant formulas, not all moments.
+- Keep all coefficient data and reproducible commands permanently
+  accessible with the paper. A numerical table of rounded margins alone
+  would not suffice to reproduce the finite certificate.
+
+Overall assigned-scope assessment
+---------------------------------
+The Hermite remainder and finite-majorant architecture survive this
+independent adversarial pass. I found no additional distributional
+assumption needed beyond the paper's centered standard Gaussian marginals
+and the specified correlation radii. I cannot infer publication readiness
+or full-proof validity solely from this result.

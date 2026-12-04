@@ -1,0 +1,14 @@
+{
+  "scope": "Unverified candidate cover; every numerical leaf requires exact replay",
+  "config_sha256": "5efebb0e9b0f5822d03a8dcc85c3aa7523b1ab07ed432e4073c72e90a0e3bd4f",
+  "config_path": "work/simes_m4/separated_middle_v2_config.json",
+  "processed": 53548,
+  "counts": {
+    "split": 26770,
+    "PSD_empty": 1144,
+    "interval": 24077,
+    "pair_majorant": 1557
+  },
+  "queue": [],
+  "elapsed_this_run": 705.9926986694336
+}

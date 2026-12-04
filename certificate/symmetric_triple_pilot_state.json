@@ -1,0 +1,1 @@
+{"status": "INCOMPLETE_UNVERIFIED", "scope": "Trivariate symmetric-majorant quadratic bound only", "majorant_source_sha256": "1bb1cb7c6cd6d7a1059e60e5d5f3a6b8d65136da64b2c11a7f5ab1dcfd6c24cd", "low": "9/20", "high": "9/10", "kappa": "3/10000", "processed": 5076, "counts": {"split": 2537, "PSD_empty": 83, "interval": 2456}, "queue": [], "elapsed_this_run": 220.49040055274963}

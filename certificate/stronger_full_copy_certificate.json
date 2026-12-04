@@ -1,0 +1,10 @@
+{
+  "scope": "Constant improvement of existing full-copy theorem only",
+  "delta_max": "1/2048",
+  "loss_coefficient_lower": "159/10000",
+  "gain_coefficient_upper": "1/400",
+  "deficit_coefficient": "1/80",
+  "weighted_cap": "99993/100000",
+  "weighted_deficit_greater_than": "1/10000",
+  "all_assertions_passed": true
+}

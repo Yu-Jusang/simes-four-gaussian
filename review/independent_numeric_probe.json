@@ -1,0 +1,7 @@
+{
+  "scope": "Independent high precision direct Price formula and Taylor spot checks; not exhaustive replay",
+  "checks": 80,
+  "precision_digits": 60,
+  "all_passed": true,
+  "elapsed_seconds": 41.74493861198425
+}

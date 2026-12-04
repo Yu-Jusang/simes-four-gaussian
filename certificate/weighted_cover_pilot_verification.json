@@ -1,0 +1,20 @@
+{
+  "structure_valid": true,
+  "logged_nodes": 13678,
+  "pending_cells": 0,
+  "counts": {
+    "split": 6836,
+    "interval": 5250,
+    "MTP2": 180,
+    "PSD_empty": 1100,
+    "ascent": 78,
+    "nonstationary": 234
+  },
+  "numerical_leaves_recomputed": 5562,
+  "numerical_leaves_required": 5562,
+  "new_leaf_recomputations": 4782,
+  "cached_leaf_recomputations": 780,
+  "kernel_sha256": "60451f258f0b92d97052a813d91ade6465b3b6b7be50daf8aad00a0faf46b5af",
+  "complete_certificate": true,
+  "scope": "Weighted three representatives; a nonempty frontier is not a proof."
+}

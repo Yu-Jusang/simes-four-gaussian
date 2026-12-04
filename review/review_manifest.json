@@ -1,0 +1,15 @@
+{
+  "reviewed_manuscript_sha256": "f403f2cf10693ceb548296740b253c8c5a132d45eca470ef56156cc5df832e37",
+  "files": {
+    "independent_analytic_review.txt": "c4a87b22a7dee6678968a63c6686cfe465ecbf5591b6e3d4fab42839d23328a1",
+    "independent_arithmetic_review.txt": "3407f61c748c212c64a0b49757012ca274427b123060e9a7f5228788dfb94e14",
+    "independent_coefficient_probe.py": "f336222378c95ca4a5369ab7c8b365d36ae8f07e9f7e414c6097c39862c702de",
+    "independent_hermite_checks.py": "ad17036f1c92a2bc99da615e1af4f51598a65140557a9b96c7a31a400f88a1d4",
+    "independent_hermite_review.txt": "456eda9fc5fbf75685ac8d8371cfadcdf42b0f64077dafc03263f2b83b0359fa",
+    "independent_numeric_probe.json": "701527489b1c58633e296b1e26e3c8904224d50ac34a04eec34e9f1f8b97b454",
+    "independent_numeric_probe.py": "22f7da1323dde59a530f4b33ef7f3a37f1a9d087630195a7d1a3cadad47bc110",
+    "INDEPENDENT_REVIEW_20261202.txt": "efe71dddbf18cfee21042c2bfdc11e918d81a730c234eb3ae86485e5217e0e3a",
+    "independent_structure_review.json": "8548c7a7c6f0ee677017150f89c0e18af61c500aadc6871f294cdd0274fcde31",
+    "independent_structure_review.py": "abfdb25e93861a64b54aa3bc9c65b4c793da254c67d3c4c6e989baae70531e93"
+  }
+}

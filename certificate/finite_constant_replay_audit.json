@@ -1,0 +1,25 @@
+{
+  "scope": "Fresh exact replay of the three weak-correlation Hermite certificates",
+  "all_assertions_passed": true,
+  "records": [
+    {
+      "certificate": "neighborhood_certificate.json",
+      "all_mathematical_fields_identical": true,
+      "source_sha256": "ded58676e18181159497b14af9fe8940305a635e6c0eaed99193c598d0a85b05",
+      "fresh_sha256": "6c27cb7ecae6d573f0c57b5f84bc15e8d1863f17d4136fdfc894aedf4161d48f"
+    },
+    {
+      "certificate": "weighted_three_certificate.json",
+      "all_mathematical_fields_identical": true,
+      "source_sha256": "950cfe5945e25b31f81c55794e33fc6bf39e5e271265ea409bb3c283c7245ed1",
+      "fresh_sha256": "950cfe5945e25b31f81c55794e33fc6bf39e5e271265ea409bb3c283c7245ed1"
+    },
+    {
+      "certificate": "symmetric_triple_local_degree40_certificate.json",
+      "all_mathematical_fields_identical": true,
+      "source_sha256": "5cf1325f8c4bd615e99c945bcdea67ab8f4711880272f975b4288d85e713c23b",
+      "fresh_sha256": "0f63a1a88521f6fc090426bf8f5214e681392ca2eebcc01c2c2eaab13065ffc1"
+    }
+  ],
+  "elapsed": 22.249056339263916
+}

@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "scope": "Weighted three representatives only; not the general four-test conjecture",
+  "processed": 13678,
+  "counts": {
+    "split": 6836,
+    "interval": 5250,
+    "MTP2": 180,
+    "PSD_empty": 1100,
+    "ascent": 78,
+    "nonstationary": 234
+  },
+  "queue": [],
+  "cached_points_this_run": null,
+  "cache_hits_this_run": null,
+  "elapsed_seconds_this_run": 895.3828320503235
+}

@@ -1,0 +1,93 @@
+Independent arithmetic review -- 2 December 2026
+
+Verdict within this review's scope
+No concrete false enclosure or omitted arithmetic hypothesis was found
+in the reviewed numerical kernels. This is a substantive source review
+and a new independent high-precision component check, not formal
+verification, external peer review, or a fresh exhaustive leaf replay.
+The previous complete_certificate flags were not used as evidence that
+the arithmetic routines themselves are correct.
+
+Reviewed components
+- interval_arithmetic.py and weighted_interval_fast.py: outward basic
+  arithmetic, neighboring floats, square roots, division with a possible
+  zero denominator, CDF/exp table interpolation and tail saturation.
+- certify_local.py and generate_interval_tables.py: Machin formula,
+  alternating Taylor remainder bounds, exact quantile brackets, fixed
+  point table construction and outward conversion to binary64.
+- interval_taylor.py, normal_taylor.py, triple_majorant_taylor.py:
+  normalized Taylor recurrences, conditional normal formula, analytic
+  differentiation, and preservation of derivative information when the
+  zeroth coefficient is intersected with a known range.
+- weighted_interval_path.py, weighted_interval_taylor.py and
+  triple_quartic_path.py: midpoint and corrected-midpoint remainder
+  factors, adaptive integral accumulation, first-derivative hull bounds,
+  cubic cell bounds and Gershgorin use.
+- grouped_triple_gradient.py: ordered nested-tail polytope, endpoint
+  dynamic program, conditional rectangle subdivision, and exact
+  algebraic intersection of equivalent regression formulas.
+- triple_factor_enclosure.py: factor representation, endpoint and
+  midpoint enclosures, positive tensor contraction inflation, tail bound,
+  zero residual variance and underflow allowance.
+- certify_pair_marginal_cells.py: exact pair majorant domination and
+  reduction to bivariate Price integrals.
+- finite Hermite certificate implementations and the appendix's norm
+  remainder argument, including same-vertex-degree aggregation.
+
+Specific delicate points checked
+1. Interpolation theta is exact for the represented binary64 argument:
+   the grid multiplier is 4096, a power of two, and local subtraction
+   is exact. CDF concavity and sup |Phi''|<1/4 give the code's
+   theta(1-theta)h^2/8 error; exponential convexity gives
+   theta(1-theta)h^2 exp(left)/2. Both are conservative.
+2. Saturated tails at 12 and 80 use bounds larger than the true omitted
+   tails. At zero conditional variance, nonnegative division and CDF
+   saturation retain a full interval whenever a threshold is ambiguous.
+   A zero residual variance does not silently become a deterministic
+   half-probability in the accepted bounds.
+3. absolute_tail uses monotonicity in |mean|, and monotonicity in sd only
+   when |mean| is below the cutoff. Outside that region it retains the
+   whole sd interval. The implementation's cutoff tests are conservative.
+4. Fourth-order normalized Taylor integration is
+   h f0 + h^3 f2/12 + h^5 [f4]/80. The last interval may be asymmetric;
+   its multiplier is nonnegative. This is the correct remainder formula.
+5. The factor-enclosure inflation 2^-20 exceeds the stated worst-case
+   gamma bound for fewer than 10^8 round-to-nearest operations. Its
+   derivative input cap and 1e-200 absolute allowance are conservative
+   for possible underflow propagation in the displayed finite products.
+6. The accepted rational arrays are small dyadic coefficients. A fresh
+   scan of all 1,557 submitted pair-majorant leaves found denominators
+   only 2^20 and 2^21, maximum absolute scaled coefficient 6,560,474.
+   The main separated array denominator is 2^21. Integer-to-binary64
+   conversion therefore does not conceal rounded coefficient input here.
+
+New independent computation
+independent_numeric_probe.py implements the Price derivative directly
+from all five conditional bin probabilities and rational array entries,
+without using the implementation's precomputed boundary stencil or
+centered/grouped formulas. It uses mpmath at 60 decimal digits.
+- 60 comparisons: four arrays, five covariance points, three derivatives.
+- Points include identity, a 0.99 strongest pair, a negative correlation,
+  and a strongly positively correlated triple.
+- 20 comparisons: independent mp.diff derivatives of orders 0 through 4
+  against normalized interval Taylor coefficients.
+- All 80 enclosures contained the independent value.
+- Elapsed time approximately 42 seconds, excluding initial setup.
+Result recorded in independent_numeric_probe.json.
+These are component checks only; they do not prove untested values.
+
+Remaining review limits
+The numerical argument still assumes the specified IEEE754 behavior,
+correct square roots/neighbor operations, and no unsafe reassociation.
+This review has not certified the compiler, numpy/Numba, or hardware.
+It also has not rerun every numerical leaf from an empty cache; the main
+reviewer is separately examining archive reproducibility and provenance.
+There is no new mathematical assumption, such as positive correlations
+or nonsingular covariance, suggested by this source review.
+
+Publication implication
+This review found no numerical-kernel reason to reject the manuscript,
+but it cannot by itself justify describing the entire proof as externally
+validated or publication-ready. Analytic reductions, archive completeness,
+fresh replay, literature status, and reviewer reproducibility must also
+be assessed by the main review.

@@ -1,0 +1,17 @@
+{
+  "scope": "Supplemental audit; relies on exhaustive numerical replay records",
+  "complete_certificate": true,
+  "artifact_and_domain_assertions_passed": true,
+  "analytic_dependencies_recomputed": true,
+  "finite_hermite_replay_audit_sha256": "58cdb0dcc1a676467d1ca4d2e1a39990639d82a94786c62d7f4f018c7a0087a7",
+  "elementary_table_replay_audit_sha256": "fb9f67a9ea0bfee11588fcb7e60a16747b0a0f9cf3bc1cc1268b09b4fe6270f2",
+  "all_middle_replay_records_matched": true,
+  "source_weighted_forest_size": 6801,
+  "source_inherited_candidates": 4298,
+  "verification_report_hashes": {
+    "weighted_cover_pilot": "33f16a0c102cfcecae418766154cb9108c6d763ac9d0e66dbf881d68749cf91f",
+    "weighted_margin_seeded": "95ae3aaf5185dbdaeda286c53205e9821150cd6255a5f9a87969a014b829c28a",
+    "symmetric_triple_pilot": "38dcd9297bb1318edabb6758f54fd39fe99eecdce558ed16788b49c444d9f8a7",
+    "separated_middle_v3": "89bfb751375267ab5432916582e7db71dd3bffaa98743e90b0c6fc53aaf96510"
+  }
+}

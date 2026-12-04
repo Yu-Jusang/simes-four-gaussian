@@ -1,0 +1,36 @@
+{
+  "scope": "Analytic pair contraction and unconditional gain only; no full m4 claim",
+  "eta_max": "57/1000",
+  "pair_correlation_min": "496751/500000",
+  "gain_coefficient_upper": "17/10000",
+  "gain_coefficient_enclosure": [
+    0.0016584816321398297,
+    0.0016584940678312254
+  ],
+  "gain_components": [
+    [
+      9.295757019994048e-08,
+      9.49938227621172e-08
+    ],
+    [
+      0.00013205631441014933,
+      0.00013206000099915815
+    ],
+    [
+      0.0015263323601594808,
+      0.0015263390730093046
+    ]
+  ],
+  "opposite_sign_gain_coefficient": [
+    1.0385239119943171e-36,
+    1.0385239120473064e-36
+  ],
+  "loss_coefficient_lower": "21/10000",
+  "loss_coefficient_enclosure": [
+    0.0022685318253762646,
+    0.002268531937517368
+  ],
+  "contraction_deficit_coefficient": "1/2500",
+  "contracted_cap_when_a_le_9999_10000": "99993/100000",
+  "all_assertions_passed": true
+}

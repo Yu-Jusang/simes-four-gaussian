@@ -1,0 +1,124 @@
+INDEPENDENT RE-REVIEW OF THE FOUR-TEST GAUSSIAN SIMES MANUSCRIPT
+2 December 2026
+
+ASSESSMENT
+
+The result is substantial enough to prepare for journal submission if its
+claimed novelty is confirmed. The argument covers all positive semidefinite
+four-dimensional correlation matrices, at one conventional level, and uses
+a nontrivial reduction to certified three-dimensional bounds. It is more
+than a numerical search over selected covariance matrices.
+
+This review found no concrete mathematical error, uncovered covariance
+region, or missing distributional assumption. This does not establish that
+the proof is error-free. The evidence supports a completed proof manuscript
+that survived an additional adversarial review, not an externally accepted
+theorem or a guarantee of journal acceptance.
+
+The independent reviewers here were separate AI review agents. The primary
+reviewer also wrote a separate coverage/provenance checker. There has been
+no external human specialist review. Independence refers to new derivations
+and separately implemented checks, not independent institutional validation.
+
+EXACT CLAIM REVIEWED
+
+For every real symmetric positive semidefinite 4-by-4 matrix Sigma with
+unit diagonal, let Z~N_4(0,Sigma) and P_i=2*Phi_bar(|Z_i|). The claim is
+  Pr{P_(k) <= k/80 for at least one k in {1,2,3,4}} <= 1/20.
+The computer-assisted portion assumes the arithmetic behavior specified in
+Section 6 of the paper. Positive correlations, independence, positive
+definiteness, or a uniform positive lower eigenvalue are not additional
+assumptions. The result does not establish all dimensions, all significance
+levels, or FDR control under nonzero means.
+
+WHAT WAS CHECKED AFRESH
+
+1. Analytic arguments. The two-representative identity, full-copy estimate,
+   weighted near-pair profile, strongest-pair contraction, singular limits,
+   and the joins between all three correlation regions were re-derived.
+   Separate 60-digit calculations gave gain coefficient 0.00165848681785
+   and loss coefficient 0.00226853191568; their difference exceeds 1/2500.
+   These high-precision comparisons corroborate, but do not replace, the
+   original rigorous scalar enclosures.
+
+2. Finite algebra and Hermite formulas. New code importing no proof modules
+   verified both 625-case majorant inequalities, the A/B symmetries, bin
+   means and residual norms, and the sign-averaged determinant identities
+   underlying the M3/M4 remainder formulas. The Hermite normalization,
+   convergence radii, finite-monomial bounds and tail argument were reviewed.
+   Every degree-20/40 moment was NOT independently regenerated using a new
+   moment implementation; the existing recurrence was source-reviewed.
+
+3. Numerical kernels. Outward arithmetic, exact quantile brackets, table
+   interpolation, zero conditional variance, monotonicity conditions,
+   Taylor recurrences, midpoint remainders, grouped conditional bounds,
+   factor integration and pair-majorant integration were source-reviewed.
+   An independent direct Price-formula implementation supplied 60 gradient
+   comparisons, and high-precision differentiation supplied 20 Taylor
+   comparisons. All 80 were contained in the computed intervals. This is
+   a component test, not a proof of every untested numerical input.
+
+4. Coverage and recorded replay provenance. A new standard-library-only
+   checker independently reconstructed all four trees: 13,678 global
+   weighted nodes, 5,076 symmetric nodes, 7,819 margin nodes, and 53,548
+   middle-region nodes. It checked exact splits, canonical tightening,
+   PSD exclusions and feasible references, and reconstructed the inherited
+   margin forest. No frontier remained. It matched all 36,515 required
+   numerical replay records to their source leaves and checked their target
+   comparisons. These counts include 312 global-maximizer exclusions.
+   They are not 36,515 new numerical integrations during this review.
+
+5. Released archive. All 106 manifest entries matched their SHA-256 digests.
+   The 107-file ZIP was extracted to a separate directory and its supplied
+   supplemental audit ran successfully from that extraction. This exercised
+   its source/data dependencies and recomputed the analytic dependencies.
+   It was not a fresh empty-cache rerun of every numerical leaf.
+
+FINDINGS AND PRE-SUBMISSION IMPROVEMENTS
+
+No fatal finding or counterexample was identified. Three small expository
+improvements remain advisable:
+
+- Repeat the lower limit M>=4999/5000 in Lemma 4.3's "In particular"
+  sentence. It currently inherits that restriction from the lemma; it must
+  not be read as asserting a uniform gap near independence.
+- Expand the generating-function explanation of the Hermite coefficients
+  and the likelihood inner-product determinant identity. Explain explicitly
+  why full coordinate symmetry permits division by six in the four-variable
+  coefficient aggregation. These steps survived review but are compressed.
+- Preserve the exact archive, environment and reproduction instructions in
+  a stable scholarly supplement. Distinguish complete original numerical
+  replay from this review's independent component checks. An uploaded PDF
+  with rounded numerical tables alone would not expose the proof evidence.
+
+LITERATURE AND SIGNIFICANCE
+
+The primary comparison checked on 2 December 2026 is Xianyang Zhang,
+"Exact Simes inequalities for two-sided Gaussian tests", arXiv:2611.02513v1:
+https://arxiv.org/html/2611.02513v1
+Its Theorem 3.1 establishes m=3 at level 1/20. The discussion following
+Corollary 3.2 explicitly says this does not establish four tests or arbitrary
+copy counts. Its general sufficiently-small-level result supplies no numerical
+cutoff that settles m=4 at 0.05. Thus that paper does not subsume this claim.
+Targeted searches found no direct prior resolution of this exact m=4 claim.
+This bounded literature search is not a priority certification.
+
+If correct and new, a uniform four-test result, the weighted (2,1,1) bound,
+and the triple-majorant reduction constitute a concrete research contribution.
+The paper should be presented as this fixed-dimension computer-assisted
+result, without claiming to resolve the unrestricted Gaussian Simes problem.
+Journal fit and acceptance cannot be inferred from verification flags.
+
+REPRODUCING THE ADDITIONAL CHECKS
+
+Keep the original proof ZIP unchanged. Extract it to a working directory
+and put the independent review scripts beside its proof scripts/data. Run:
+  python independent_hermite_checks.py
+  python independent_numeric_probe.py
+  python independent_coefficient_probe.py
+The first two scripts additionally use SymPy and mpmath, respectively.
+For the separate coverage checker, extract the original proof ZIP a second
+time to the subdirectory independent_review_20261202, then run:
+  python independent_structure_review.py
+That script imports no original proof module and is read-only on proof data.
+Detailed component assessments accompany this review.

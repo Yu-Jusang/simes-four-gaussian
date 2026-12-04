@@ -1,0 +1,18 @@
+{
+  "scope": "Weighted211 quantitative subdomain only",
+  "complete_certificate": true,
+  "lower": "1/2",
+  "upper": "99993/100000",
+  "gap": "1/10000",
+  "nodes": 7819,
+  "pending": 0,
+  "analytic_leaves": 4447,
+  "numerical_leaves": 2863,
+  "numerical_leaves_revalidated": 2863,
+  "fresh_this_run": 724,
+  "kernel_sha256": "ae048f0d1c10d58233ddc1e06ec59492463275d85a2e1d076588215daf95474a",
+  "state_sha256": "5f2ec16ad5d9ac0a6a4ab67ed6ef1d39d8f845e9c6097e452a263c5272ebbdb0",
+  "log_prefix_sha256": "d1ce744cdf357af50b7a9dbf965ab03b28cd83c54285292d15b37eecaf3fd566",
+  "all_tree_assertions_passed": true,
+  "elapsed": 585.1547849178314
+}

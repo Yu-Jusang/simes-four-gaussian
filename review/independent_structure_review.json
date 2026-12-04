@@ -1,0 +1,43 @@
+{
+  "independent_code_no_proof_module_imports": true,
+  "scope": "Exact coverage and provenance only; no fresh numerical leaf replay",
+  "tree_node_counts": {
+    "global_weighted": 13678,
+    "symmetric": 5076,
+    "margin": 7819,
+    "middle": 53548
+  },
+  "leaf_kind_counts": {
+    "global": {
+      "interval": 5250,
+      "MTP2": 180,
+      "PSD_empty": 1100,
+      "ascent": 78,
+      "nonstationary": 234
+    },
+    "symmetric": {
+      "PSD_empty": 83,
+      "interval": 2456
+    },
+    "margin": {
+      "inherited_quantitative": 3198,
+      "inherited_PSD_empty": 1100,
+      "PSD_empty": 132,
+      "interval": 2863,
+      "strong_weighted_boundary": 16,
+      "stronger_full_copy": 1
+    },
+    "middle": {
+      "PSD_empty": 1144,
+      "interval": 24077,
+      "pair_majorant": 1557
+    }
+  },
+  "replay_records_matched": {
+    "global_weighted": 5562,
+    "symmetric": 2456,
+    "margin": 2863,
+    "middle": 25634
+  },
+  "passed": true
+}

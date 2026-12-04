@@ -1,0 +1,110 @@
+Independent analytic review, 2 December 2026
+Scope: Sections 4 and 5 of simes_four_paper_en.tex, with spot checks of
+Sections 6 and Appendix A. This review did not assume complete_certificate
+flags imply correctness. It did not rerun all covariance cells and is not
+external peer review.
+
+BOTTOM LINE
+No concrete mathematical error was found in the analytic strongest-pair
+reduction, full-copy bound, weighted boundary profile, or gluing of those
+arguments. This is a qualified analytic review, not a certification of the
+whole theorem or the numerical implementation.
+
+1. Two-representative identity (lines 298-339)
+Re-derived the rejection union for arbitrary positive integer weights u,v.
+Inclusion-exclusion gives alpha - D_r, and exchangeability yields
+D_r=int_0^a[f(p)-f(p+b)]dp. The absolute Gaussian conditional tail is
+strictly increasing in |X| when 0<r<1, so f is decreasing in p. Endpoints
+r=0 and r=1 give equality. No independence of the two representatives is
+assumed.
+
+2. Full-copy bound (lines 341-413)
+Re-derived the loss strip and partial-rejection union. A non-full rejection
+indeed supplies an ordered pair with |Zi|>=c3 and |Zj|<c4. The factor
+12*(3/80)=9/20 is correct. Mills' bound yields
+27/(7*sqrt(pi))*sqrt(delta)*exp[-49/(14400*delta)]. On delta<=1/2048,
+the loss coefficient 159/10000 minus gain 1/400 is 0.0134>1/80.
+Singular joint laws do not impair the bivariate conditioning argument;
+h=0 is separately handled. The theorem's delta=0 equality is consistent.
+
+3. Weighted near-pair profile (lines 416-521)
+The pair's total multiplicity is 2 or 3. For a split-only rejection, a
+crossing containing exactly one selected representative has rank at most
+3; contraction increases its available count by at least one. The cutoff
+gaps exceed 3/25, validating the gain event eta*|V|>=3/25.
+For q<=7/50, the loss strip puts both split magnitudes below c_(w-1),
+and one below c_w; with the outside representative below c4 no original
+rank can reject. This remains true whichever selected representative has
+multiplicity two. The residual condition is independent of U,V even if
+its variance is zero; the latter case has probability one.
+For intermediate q, the monotone Riemann lower sum for D_u is valid.
+The published one-dimensional interval computation remains a dependency:
+this review checked the mathematics and source correspondence, not a
+separate rigorous integration implementation.
+For q>=4999/5000, both correlations to W exceed 2047/2048, so the full-copy
+bound applies. delta>=1-M gives the claimed square-root profile.
+The phrase 'In particular' at line 423 is read with the preceding lower
+restriction M>=4999/5000, not as asserting a uniform gap at independence.
+For clarity that lower restriction could be repeated, but this is not an
+identified logical error.
+
+4. Four-variable contraction (lines 594-678)
+Re-derived all gain cases and the J(A,B,C) integration-by-parts formula.
+A same-sign pair crossing persists by averaging; an opposite-sign pair
+crossing forces eta*|V|>=c4. An exactly-one crossing gives the stated
+three one-dimensional integrals.
+For the loss strip, both split magnitudes stay below c1 and one below c2;
+the two outside magnitudes stay below c4. The central residual-square
+bound is valid for either correlation sign and singular endpoints.
+Zero residual variances are explicitly covered. The resultant loss-gain
+bound is stronger than eta/2500.
+
+Independent 60-digit mpmath recalculation (corroboration, NOT interval proof):
+c1 = 2.4977054744123728452655312348262646632
+c2 = 2.2414027276049453750853795409136622811
+c3 = 2.0802784525252753135187682810880417959
+c4 = 1.9599639845400542355245944305205515280
+gain coefficient excluding negligible opposite-sign term:
+  0.0016584868178528642555710572954913792
+loss coefficient:
+  0.0022685319156782551980680098646514595
+net:
+  0.0006100450978253909424969525691600803 > 1/2500
+outside-magnitude bound:
+  1.9570826138411730512776563431988203335 < c4
+weighted loss coefficient:
+  0.0185044299395924645499469274201772278
+weighted outside-magnitude bound:
+  1.9470280383017008402799542319242081119 < c4
+These values agree with the original reported outward enclosures.
+
+5. Strongest-pair gluing (lines 680-722)
+The strongest-pair property gives |s*x +/- eta*b|<=a, whence
+|x|<=a/s. With t=eta^2, a=1-2t, the inequality
+(1-2t)/sqrt(1-t)<=1-t follows from t*(1-t-t^2)>=0.
+Thus contracted M<=1-t<1. All three M intervals are covered. The uniform
+gap 1/10000 dominates (17/10000)*(57/1000), and the profile's eta/80
+also dominates (17/10000)*eta. At a=1, covariance smoothing and fixed
+marginal threshold continuity give the limit. This argument does not
+assume a positive smallest eigenvalue.
+
+6. Other spot checks
+The singular-to-singular segment argument at lines 869-878 is valid in
+dimension three with all pair correlations strictly within (-1,1): a
+common null vector must have all nonzero coordinates, and the unit-
+diagonal null equations uniquely determine the three off-diagonal terms.
+The feasibility-corner derivative argument and feasible-ascent lemma were
+also re-derived without finding a missing geometric condition.
+The Hermite likelihood-tail comparison was checked conceptually: for
+j>=2, AM-GM bounds each edge monomial by q*r^(j-2); summing all edge
+configurations of identical vertex degrees before squaring is necessary
+and is correctly stated. This was not a fresh independent computation of
+all finite coefficients.
+
+LIMITS / SUBMISSION IMPLICATION
+Passing this analytic review does not establish that every implemented
+outward bound is sound, that every replay record is reproducible from the
+released archive, or that the result is novel. Those require separate
+code/artifact and literature reviews. A successful rerun of the same
+checker is also not independent validation of its mathematical kernel.
+Do not upgrade 'no error found here' to externally confirmed proof.

@@ -1,0 +1,10 @@
+certify_local.py rc=0
+certify_neighborhood.py rc=0
+certify_weighted_three.py rc=0
+certify_symmetric_triple_local.py --degree 40 --legacy-rounding rc=0
+certify_stronger_pair_contraction.py rc=0
+certify_stronger_full_copy.py rc=0
+certify_weighted_strong_margin.py --n 512 rc=0
+certify_weighted_strong_margin.py --n 1024 --replay rc=0
+certify_weighted_boundary_profile.py rc=0
+audit_final_simes.py rc=1

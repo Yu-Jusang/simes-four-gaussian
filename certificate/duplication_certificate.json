@@ -1,0 +1,8 @@
+{
+  "scope": "After coordinate sign changes: delta=max(1-rho_ij)<=1/2048",
+  "bound": "F(Sigma)<=1/20-sqrt(delta)/100",
+  "loss_lower_bound": "sqrt(delta)/80",
+  "gain_upper_bound": "sqrt(delta)/400",
+  "method": "Exact rational scalar checks for analytic loss/gain proof",
+  "all_assertions_passed": true
+}
